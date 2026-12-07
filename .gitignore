@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# Everything under data/ is reproducible from the commands in the README
+data/
+eval/results/answers_latest.json

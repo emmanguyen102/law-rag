@@ -1,0 +1,1541 @@
+{
+ "model": "gpt-4o",
+ "n": 51,
+ "tokens": {
+  "in": 299957,
+  "out": 16943
+ },
+ "est_cost": 0.9193,
+ "summary": {
+  "citations_backed": {
+   "n": 45,
+   "mean": 1.0
+  },
+  "gold_cited": {
+   "n": 45,
+   "mean": 0.856
+  },
+  "change_recall": {
+   "n": 11,
+   "mean": 0.847
+  },
+  "refused": {
+   "n": 6,
+   "mean": 1.0
+  }
+ },
+ "rows": [
+  {
+   "id": "q01_en",
+   "lang": "en",
+   "type": "single",
+   "question": "On what grounds can a foreigner be deported from Finland?",
+   "answer": "A foreigner can be deported from Finland on various grounds according to the Aliens Act (\"Ulkomaalaislaki\"). Here are some of the reasons:\n\n1. **Residency Status Violations**: A foreigner can be deported if they are residing in Finland without a required residence permit [149 § 1 mom. 1) Ulkomaalaislaki, in force 2024-12-05 onward].\n\n2. **Criminal Activity**: Deportation is possible if a foreigner is convicted of a crime punishable by at least one year of imprisonment, or if they have been repeatedly convicted of crimes [149 § 1 mom. 2) Ulkomaalaislaki, in force 2024-12-05 onward].\n\n3. **Security Threats**: A foreigner can be removed if they pose a danger to others' safety or if there is a justified reason to suspect that they are engaged in activities threatening national security [149 § 1 mom. 3-4, 149 § 3 mom. Ulkomaalaislaki, in force 2024-12-05 onward].\n\n4. **Violation of Entry Ban**: Entering the country in violation of an imposed entry ban can result in deportation [168 § 1 mom. 4, 169 § 1 mom. 3) Ulkomaalaislaki, in force 2026-06-09 onward].\n\n5. **Health Risk**: A foreigner can be deported if considered a serious threat to public health under certain conditions [168 § 1 mom. 3) Ulkomaalaislaki, in force 2026-06-09 onward].\n\n6. **Misuse of Rights**: Deportation is possible if the right of residence was obtained through abuse [168 § 1 mom. 5) Ulkomaalaislaki, in force 2026-06-09 onward].\n\n7. **Special Considerations for Specific Groups**: Different rules apply for EU citizens, their family members, and citizens of the Nordic countries. For instance, someone who has resided legally for ten years can be deported only for compelling reasons related to public security [168 § 3 mom., 169 § 2 mom. Ulkomaalaislaki, in force 2026-06-09 onward].\n\nAdditionally, no one can be deported to a region where they face the risk of death penalty, torture, persecution, or other inhumane treatment [147 § 1 mom. Ulkomaalaislaki, in force 2026-06-09 onward].",
+   "checks": {
+    "cited": [
+     "147",
+     "149",
+     "168",
+     "169"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "karkottaminen perusteet",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3914,
+    "out": 575
+   },
+   "est_cost": 0.0155
+  },
+  {
+   "id": "q01_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Millä perusteilla ulkomaalainen voidaan karkottaa Suomesta?",
+   "answer": "Ulkomaalainen voidaan karkottaa Suomesta useilla eri perusteilla. Tässä muutamia keskeisiä säädöksiä tähän liittyen:\n\n1. **Oleskeluluvan puuttuminen**: Ulkomaalainen, joka oleskelee Suomessa ilman vaadittavaa oleskelulupaa, voidaan karkottaa [Ulkomaalaislaki 149 § 1 mom, in force 2024-12-05 to present].\n\n2. **Rikollinen toiminta**: Karkottaminen on mahdollista, jos ulkomaalainen on syyllistynyt rikokseen, josta on säädetty enimmäisrangaistuksena vähintään yksi vuosi vankeutta, tai hän on syyllistynyt toistuvasti rikoksiin [Ulkomaalaislaki 149 § 1 mom, in force 2024-12-05 to present].\n\n3. **Uhka turvallisuudelle**: Ulkomaalainen, joka käyttäytymisellään tai aiemman toimintansa perusteella muodostaa vaaran muiden turvallisuudelle tai ryhtyy kansallista turvallisuutta vaarantavaan toimintaan, voidaan karkottaa [Ulkomaalaislaki 149 § 1 mom, in force 2024-12-05 to present].\n\n4. **Pakolaiset ja kansainvälisen suojelun tarpeessa olevat henkilöt**: Pakolaisia koskee erityinen säädös, joka estää heidän karkottamisensa kotimaahansa, jos he ovat edelleen kansainvälisen suojelun tarpeessa. Pakolainen voidaan kuitenkin karkottaa toiseen valtioon tietyissä olosuhteissa [Ulkomaalaislaki 149 § 3 mom, in force 2024-12-05 to present].\n\n5. **Euroopan unionin kansalaiset**: EU-kansalaisten ja heidän perheenjäsentensä karkottamisen perusteet vaihtelevat, mutta yleisimmät syyt liittyvät kansanterveyteen tai yleiseen järjestykseen ja turvallisuuteen [Ulkomaalaislaki 168 ja 168 a §, in force 2026-06-09 to present].\n\nNämä ovat vain muutamia esimerkkejä, ja samaan aikaan on voimassa myös palautuskielto, joka estää karkottamisen alueelle, jossa henkilö voisi joutua kuolemanrangaistuksen, kidutuksen tai muun ihmisarvoa loukkaavan kohtelun kohteeksi [Ulkomaalaislaki 147 §, in force 2026-06-09 to present].",
+   "checks": {
+    "cited": [
+     "147",
+     "149",
+     "168a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "karkottaminen perusteet",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3918,
+    "out": 588
+   },
+   "est_cost": 0.0157
+  },
+  {
+   "id": "q02_en",
+   "lang": "en",
+   "type": "multi",
+   "question": "Under what conditions can a foreigner be taken into detention, and what counts as a risk of absconding?",
+   "answer": "A foreigner can be taken into detention under the following conditions according to section 121 of the Aliens Act [Ulkomaalaislaki 121 §, in force 2026-06-09 onward]:\n\n1. If other security measures (118–120 and 120 a §) are insufficient, a foreigner may be detained based on an individual assessment if:\n   - There is justified reason to believe they may abscond, evade, or significantly impede the decision-making or implementation of a decision concerning themselves, including removal from the country.\n   - Detention is necessary to establish their identity.\n   - They have committed or are suspected of committing a crime, and detention is necessary to prepare or implement their removal.\n   - They have made a new application for international protection primarily to delay or disrupt the enforcement of a removal decision.\n   - Detention is based on Article 44 of the governance regulation.\n   - They pose a threat to public order, safety, or national security based on their personal circumstances and other conditions.\n   - Detention is necessary to apply the border procedure provided by section 104 a, in order to make a decision on their right to enter Finland.\n   - They have applied for international protection and have caused significant or repeated disturbances to public order at a reception center.\n\n2. Specific conditions apply to the detention of children, which are detailed in section 122 [Ulkomaalaislaki 122 §].",
+   "checks": {
+    "cited": [
+     "121",
+     "122"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.5
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "ulkomaalaisen säilöönotto edellytykset",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4468,
+    "out": 326
+   },
+   "est_cost": 0.0144
+  },
+  {
+   "id": "q02_fi",
+   "lang": "fi",
+   "type": "multi",
+   "question": "Millä edellytyksillä ulkomaalainen voidaan ottaa säilöön ja mitä tarkoitetaan pakenemisen vaaralla?",
+   "answer": "Ulkomaalaisen säilöönoton edellytykset ja pakenemisen vaara määritellään seuraavasti:\n\n### Säilöön ottamisen edellytykset\n\nUlkomaalainen voidaan ottaa säilöön yksilöllisen arvioinnin perusteella, jos:\n1. On perusteltua aihetta olettaa, että on olemassa vaara, että hän pakenee tai muulla tavalla vaikeuttaa itseään koskevaa päätöksentekoa tai maasta poistamista.\n2. Säilöönotto on tarpeellinen henkilöllisyyden selvittämiseksi.\n3. Hän on syyllistynyt tai epäillään syyllistyneen rikokseen, ja säilöönotto on maastapoistamispäätöksen turvaamiseksi tarpeen.\n4. Hän on säilöönotettuna tehnyt uuden kansainvälistä suojelua koskevan hakemuksen viivyttääkseen maastapoistamispäätöstä.\n5. Säilöönotto perustuu hallinta-asetuksen artiklaan.\n6. On perusteita olettaa, että henkilö muodostaa uhkan yleiselle järjestykselle tai turvallisuudelle.\n7. Säilöönotto on tarpeen rajamenettelyn soveltamiseksi.\n8. Hän on antanut häiriötä vastaanottokeskuksessa tai sen läheisyydessä, ja poliisilain mukaiset toimet ovat riittämättömiä.\n\nLapsen säilöön ottamiselle on lisäksi omat edellytykset, joihin kuuluu, että säilöönotto todetaan viimesijaisena keinona välttämättömäksi, ja lapsen tilanne on kuultu sosiaalityöntekijän toimesta [Ulkomaalaislaki 121 § ja 122 §, voimassa 2026-06-09 alkaen].\n\n### Pakenemisen vaara\n\nPakenemisen vaaran olemassaolo arvioidaan yksilöllisen kokonaisharkinnan perusteella. Tähän vaikuttavat tekijät, kuten ulkomaalaisen ikä, terveydentila, sosiaaliset olosuhteet ja muut asiaan liittyvät seikat. Pakenemisen vaara oletetaan olevan olemassa, jos henkilö esimerkiksi:\n- Esittää väärennettyjä asiakirjoja.\n- Kieltäytyy sormenjäljistään.\n- Jättää noudattamatta maahantulokieltoa.\n- Vastustaa voimakeinoin maastapoistamismenettelyä.\n- Ilmoittaa suoraan, ettei aio noudattaa maasta poistamiseen liittyviä toimenpiteitä [Ulkomaalaislaki 121 a §, voimassa 2025-04-04 alkaen].\n\nNäin ollen säilöönotto ja pakenemisen riski arvioidaan perusteellisesti useiden kriteereiden perusteella.",
+   "checks": {
+    "cited": [
+     "121",
+     "121a",
+     "122"
+    ],
+    "n_tool_calls": 2,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "säilöönotto edellytykset",
+      "lang": "fi"
+     }
+    },
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "pakenemisen vaara",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 6644,
+    "out": 705
+   },
+   "est_cost": 0.0237
+  },
+  {
+   "id": "q03_en",
+   "lang": "en",
+   "type": "single",
+   "question": "Can a child be taken into detention?",
+   "answer": "Yes, under certain conditions, a child can be taken into detention (\"säilöön otto\") according to Finnish law. Here are the key points regarding child detention:\n\n1. **Criteria for Child Detention (122 §):** A child can be detained if:\n   - The conditions in Section 121 for detention are met.\n   - It is established that security measures referred to in Sections 118-120, 120a, and 120b are insufficient.\n   - Detention is deemed necessary as a last resort.\n   - The child must be heard according to Section 6(2) before the decision is made [Ulkomaalaislaki 122 §, in force 2025-04-04 to present, amended by 147/2025].\n\n2. **Detention Without a Guardian:**\n   - A child without a guardian is to be released within 72 hours unless special reasons warrant extending detention by another 72 hours.\n   - Children under 15 without a guardian cannot be detained. Children over 15 seeking international protection cannot be detained until the removal decision is enforceable [Ulkomaalaislaki 122 §, in force 2025-04-04 to present, amended by 147/2025].\n\n3. **Detention with a Guardian:**\n   - If detained with a guardian, it must be necessary to maintain family unity. The child must be released within three months, unless circumstances allow for a three-month extension as per Section 127(3) [Ulkomaalaislaki 122 §, in force 2025-04-04 to present, amended by 147/2025].\n\n4. **Special Placement Considerations:**\n   - Detained children must be placed in a detention unit, not in police or border guard holding facilities [Ulkomaalaislaki 123 a §, in force 2015-06-26 to present, amended by 813/2015].\n\nThese sections ensure that child detention is a last resort, with specific safeguards and conditions in place.",
+   "checks": {
+    "cited": [
+     "122",
+     "123a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "lapsen säilöönotto",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3977,
+    "out": 451
+   },
+   "est_cost": 0.0145
+  },
+  {
+   "id": "q03_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Voidaanko lapsi ottaa säilöön?",
+   "answer": "Kyllä, lapsi voidaan ottaa säilöön tietyin ehdoin. Lapsen säilöön ottaminen säädetään Ulkomaalaislain 122 §:ssä seuraavasti:\n\n1. **Edellytykset lapsen säilöön ottamiselle**: Lapsi voidaan ottaa säilöön, jos 121 §:n 1 momentissa säädetty edellytys säilöön ottamiselle täyttyy ja yksilöllisen arvioinnin perusteella todetaan, että muut turvaamistoimet (kuten 118–120, 120 a ja 120 b §) riittämättömiä, ja säilöönotto on viimesijaisena keinona välttämätön. Myös lapsen kuuleminen (6 §:n 2 momentti) ja sosiaalihuollon viranhaltijan kuuleminen ovat pakollisia ennen säilöön ottamista.\n\n2. **Huoltajansa kanssa säilöön otettava lapsi**: Säilöönotto on välttämätön lapsen ja hänen huoltajansa perheyhteyden ylläpitämiseksi. Tällainen lapsi on päästettävä vapaaksi viimeistään kolmen kuukauden kuluttua säilöön ottamisesta. Säilössäpitoa voidaan jatkaa enintään kolmella kuukaudella erityistapauksissa [Ulkomaalaislaki 122 §, voimassa 2025-04-04 alkaen, muutettu lailla 147/2025].\n\n3. **Ilman huoltajaa oleva lapsi**: Alle 15-vuotiasta ilman huoltajaa olevaa lasta ei saa ottaa säilöön. Jos lapsi on täyttänyt 15 vuotta ja hän on kansainvälistä suojelua hakeva, häntä ei saa ottaa säilöön ennen kuin maastapoistamispäätös on tullut täytäntöönpanokelpoiseksi [Ulkomaalaislaki 122 §, voimassa 2025-04-04 alkaen, muutettu lailla 147/2025].\n\nLapsen säilöön ottamisen erilaiset ehdot ja rajoitukset on suunniteltu turvaamaan lapsen oikeudet ja suojelemaan heitä tarpeettomalta säilössäpidolta.",
+   "checks": {
+    "cited": [
+     "122"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "lapsen säilöönotto",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3983,
+    "out": 537
+   },
+   "est_cost": 0.0153
+  },
+  {
+   "id": "q04_en",
+   "lang": "en",
+   "type": "single",
+   "question": "What is an entry ban and when can it be imposed?",
+   "answer": "An entry ban (\"maahantulokielto\") in Finland refers to a temporary or indefinite prohibition on entering one or more European Union or Schengen states. This can be imposed under certain conditions as outlined in the Aliens Act (\"ulkomaalaislaki\").\n\nSpecifically, the context and conditions for imposing an entry ban include:\n\n1. An entry ban can be issued in connection with the refusal of entry (\"pääsyn epääminen\") at the external border, as stated in the Schengen Borders Code Article 14 [12 a §, in force 2026-06-09 to present].\n2. The authorities responsible for deciding on the denial of entry are the border control authority or the police. If an entry ban longer than five years is considered necessary for a third-country national, the border control authority or the police must propose the denial to the Finnish Immigration Service, which then makes the decision based on this proposal [12 a §, in force 2026-06-09 to present].\n3. A separate provision exists for the punishment for violating an entry ban, as stipulated in the Criminal Code's Chapter 17, Section 7 b [189 a §, in force 2026-06-09 to present].\n\n*[Ulkomaalaislaki 144 §, in force 2025-04-04 to present]*",
+   "checks": {
+    "cited": [
+     "12a",
+     "144",
+     "189a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "entry ban",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3298,
+    "out": 298
+   },
+   "est_cost": 0.0112
+  },
+  {
+   "id": "q04_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Mitä maahantulokielto tarkoittaa ja milloin se voidaan määrätä?",
+   "answer": "Maahantulokielto tarkoittaa määräaikaista tai toistaiseksi voimassa olevaa kieltoa saapua yhteen tai useaan Euroopan unionin jäsenvaltioon tai Schengen-valtioon [Ulkomaalaislaki 144 §, voimassa 2025-04-04 alkaen].\n\nMaahantulokielto voidaan määrätä useissa erilaisissa tilanteissa, esimerkiksi:\n\n1. Suomessa oleskelevalle ulkomaalaiselle voidaan määrätä maahantulokielto pääsyn epäämis-, käännyttämis- tai maasta karkottamispäätöksen yhteydessä. Kielto määrätään erityisesti, jos ulkomaalainen ei noudata palauttamismääräyksen mukaisia aikarajoja tai on uhka yleiselle järjestykselle tai turvallisuudelle [Ulkomaalaislaki 150 §, voimassa 2026-06-09 alkaen].\n\n2. Muualla kuin Suomessa oleskelevalle ulkomaalaiselle voidaan määrätä maahantulokielto, jos hänen oleskelulupansa on peruutettu vilpillisen tai rikollisen toiminnan vuoksi tai jos hän on vaaraksi turvallisuudelle. Maahantulokielto voidaan määrätä myös, jos henkilön oleskelulupahakemus on hylätty ja hänet katsotaan uhaksi [Ulkomaalaislaki 150 a §, voimassa 2026-06-09 alkaen].\n\n3. Ennakollinen maahantulokielto voidaan määrätä, jos on painavia syitä katsoa, että henkilö muodostaisi vakavan uhan yleiselle järjestykselle, yleiselle turvallisuudelle tai kansalliselle turvallisuudelle [Ulkomaalaislaki 150 d §, voimassa 2026-06-09 alkaen].\n\nMaahantulokiellon kesto vaihtelee ja voi olla enintään 5 vuotta tai 15 vuotta, tai se voidaan määrätä toistaiseksi [Ulkomaalaislaki 150 b §, voimassa 2025-04-04 alkaen].",
+   "checks": {
+    "cited": [
+     "144",
+     "150",
+     "150a",
+     "150b",
+     "150d"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "maahantulokielto",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4160,
+    "out": 504
+   },
+   "est_cost": 0.0154
+  },
+  {
+   "id": "q05_en",
+   "lang": "en",
+   "type": "multi",
+   "question": "How many days does a person have to appeal a decision on international protection, and when is the period shorter than it is normally?",
+   "answer": "A person has ten days to appeal a decision on international protection from the Finnish Immigration Service (\"Maahanmuuttovirasto\") when the application is rejected due to:\n\n1. Lack of grounds for examination according to procedure regulation Article 38 paragraph 2 or section 103 of the Finnish Aliens Act.\n2. Tacit withdrawal under procedure regulation Article 41.\n3. Accelerated procedures detailed in procedure regulation Article 42 and rejected as unfounded under Article 39 paragraph 3 or as manifestly unfounded according to section 101 of the Aliens Act.\n\nThis shorter appeal period of ten days applies in the cases mentioned above [Ulkomaalaislaki 190 c §, in force 2026-06-09 onward, amended by 480/2026].",
+   "checks": {
+    "cited": [
+     "190c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.5
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "valitus kansainvälinen suojelu",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3811,
+    "out": 187
+   },
+   "est_cost": 0.0114
+  },
+  {
+   "id": "q05_fi",
+   "lang": "fi",
+   "type": "multi",
+   "question": "Kuinka pitkä on valitusaika kansainvälistä suojelua koskevassa päätöksessä, ja milloin se on tavallista lyhyempi?",
+   "answer": "Valitusaika kansainvälistä suojelua koskevassa päätöksessä on pääsääntöisesti kymmenen päivää päätöksen tiedoksisaannista, kun kyseessä on:\n\n1. Hakemuksen hylkääminen menettelyasetuksen 38 artiklan 2 kohdan tai ulkomaalaislain 103 §:n mukaisesti tutkittavaksi ottamisen edellytysten puuttumisen vuoksi.\n2. Hakemuksen hylkääminen menettelyasetuksen 41 artiklan mukaisesti epäsuorasti peruutettuna.\n3. Hakemus on tutkittu menettelyasetuksen 42 artiklassa tarkoitetussa nopeutetussa menettelyssä ja hylätty mainitun asetuksen 39 artiklan 3 kohdan mukaisesti perusteettomana tai ulkomaalaislain 101 §:n mukaisesti ilmeisen perusteettomana.\n\nNäissä tapauksissa valitusaika on tavallista lyhyempi eli kymmenen päivää [Ulkomaalaislaki 190 c §, voimassa 2026-06-09 alkaen].",
+   "checks": {
+    "cited": [
+     "190c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.5
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "valitusaika kansainvälinen suojelu päätös",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4251,
+    "out": 281
+   },
+   "est_cost": 0.0134
+  },
+  {
+   "id": "q06_en",
+   "lang": "en",
+   "type": "single",
+   "question": "What are the requirements for a residence permit for an employed person?",
+   "answer": "The requirements for a residence permit for an employed person in Finland are specified under section 71 of the Aliens Act. According to the current law, the general requirements for granting a residence permit for the purpose of employment are as follows:\n\n1. The employer must have fulfilled and must be capable of fulfilling their obligations as an employer, and the terms of employment agreed upon with the employee must comply with existing regulations and the relevant collective agreement. If no collective agreement applies, the terms must reflect the practices in similar positions in the labor market.\n\n2. If the job requires particular qualifications, permits, or an acceptable health status, the employer must ensure the employee meets these requirements.\n\n3. The foreign employee's livelihood must be secured through income from employment for the duration of the residence permit. The salary must be at least equal to the amount specified in section 5, subsection 4 of the Unemployment Security Act (1290/2002) and comply with the collective agreement or, if no agreement applies, at least meet the specified amount and the wages paid for similar tasks.\n\n4. The employee and employer must fulfill the obligations detailed in sections 71a and 71b, respectively [Ulkomaalaislaki 71 §, in force 2024-12-05 onward, amended by 695/2024].\n\nThese requirements ensure both the rights of the foreign worker and the responsibilities of the employer are met under Finnish law.",
+   "checks": {
+    "cited": [
+     "71"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "työssäkäyntiin perustuva oleskelulupa vaatimukset",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4273,
+    "out": 324
+   },
+   "est_cost": 0.0139
+  },
+  {
+   "id": "q06_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Mitkä ovat työntekijän oleskeluluvan edellytykset?",
+   "answer": "Työntekijän oleskeluluvan myöntäminen Suomessa edellyttää seuraavaa:\n\n1. **Työnantajan Velvollisuudet**: Työnantajan on huolehdittava velvoitteistaan työnantajana sekä varmistettava, että työehdot noudattavat voimassa olevia säännöksiä ja työehtosopimuksia. Jos työehtosopimusta ei ole, ehtojen on vastattava työmarkkinoilla vastaavissa tehtävissä toimivien käytäntöjä.\n\n2. **Pätevyysvaatimukset**: Työnantajan on varmistanut, että työntekijä täyttää työn vaatimukset, jos työ edellyttää erityistä pätevyyttä, lupaa tai hyväksyttyä terveydentilaa.\n\n3. **Toimeentulo**: Ulkomaalaisen toimeentulo on turvattava ansiotyöstä saatavalla tulolla oleskeluluvan voimassaolon ajan. Palkan on oltava vähintään työttömyysturvalain (1290/2002) 5 luvun 4 §:n 2 momentin säädetyn euromäärän suuruinen ja työehtosopimuksen mukainen. Jos alalla ei ole työehtosopimusta, palkan on vastattava vähintään mainittua euromäärää ja samankaltaisista tehtävistä maksettavaa palkkaa.\n\n4. **Selvittämisvelvollisuus**: Työntekijän ja työnantajan on täytettävä selvittämisvelvollisuutensa 71 a ja 71 b §:n mukaisesti [Ulkomaalaislaki 71 §, in force 2024-12-05 to present, amended by 695/2024].\n\nNämä edellytykset ovat voimassa oleva laki ja niitä sovelletaan työvoiman maahantuloon Suomessa.",
+   "checks": {
+    "cited": [
+     "71"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "työntekijän oleskelulupa edellytykset",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4493,
+    "out": 453
+   },
+   "est_cost": 0.0158
+  },
+  {
+   "id": "q07_en",
+   "lang": "en",
+   "type": "single",
+   "question": "Who can be granted a residence permit as a specialist?",
+   "answer": "A residence permit as a specialist (\"erityisasiantuntijan oleskelulupa\") can be granted to a foreign national who is employed in expert tasks requiring special expertise. To be eligible for this permit, the salary paid to the individual must be at least the average gross salary of an employee in Finland. Additionally, sections 72 and 72 b do not apply to the granting of a specialist residence permit [Ulkomaalaislaki 73 §, in force 2024-12-05 onward, amended by 695/2024].",
+   "checks": {
+    "cited": [
+     "73"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "erityisasiantuntija oleskelulupa",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4178,
+    "out": 144
+   },
+   "est_cost": 0.0119
+  },
+  {
+   "id": "q07_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Kenelle voidaan myöntää erityisasiantuntijan oleskelulupa?",
+   "answer": "Erityisasiantuntijan oleskelulupa voidaan myöntää ulkomaalaiselle, joka toimii erityisosaamista vaativissa asiantuntijatehtävissä ja jolle maksettava palkka on vähintään keskimääräinen palkansaajan bruttopalkka [Ulkomaalaislaki 73 §, voimassa 2024-12-05 alkaen, muutettu 695/2024].",
+   "checks": {
+    "cited": [
+     "73"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "erityisasiantuntijan oleskelulupa",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4505,
+    "out": 124
+   },
+   "est_cost": 0.0125
+  },
+  {
+   "id": "q08_en",
+   "lang": "en",
+   "type": "multi",
+   "question": "What obligations does an employer have when hiring a foreign worker?",
+   "answer": "When hiring a foreign worker, an employer in Finland has several obligations according to section 82 of the Aliens Act:\n\n1. **Verify Work Rights**: The employer must ensure that the foreigner they are hiring or already employ has the right to work in Finland [Ulkomaalaislaki 82 §, 1 mom.].\n\n2. **Provide Information**:\n   - The employer must inform the Finnish Immigration Service (Maahanmuuttovirasto) about the hired foreign worker, including details of the employment, salary, working hours, and applicable collective agreement, especially if the worker is not an EU citizen or treated as such.\n   - Notify the workplace's shop steward, elected representative, and occupational safety representative about the foreign worker's name and applicable collective agreement [Ulkomaalaislaki 82 §, 2 mom.].\n\n3. **Data Retention**: The employer must retain information about foreign workers and the basis of their right to work at the workplace in a way that is easily available for inspection by occupational safety authorities when needed. This information must be kept for two years after the employment relationship ends [Ulkomaalaislaki 82 §, 3 mom.].\n\n4. **Subcontracting and Main Contractors**: The obligations also apply to subcontractors and main contractors on construction sites, and the main controlling employers in shipyards, to ensure the right to work for foreign workers in those areas [Ulkomaalaislaki 82 §, 4-5 mom.].\n\nFailure to comply with these obligations can result in fines for the employer [Ulkomaalaislaki 186 §, 1 mom.].",
+   "checks": {
+    "cited": [
+     "186",
+     "82"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.5
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "työnantajan velvollisuudet ulkomaalaisen työntekijän palkkaamisessa",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3915,
+    "out": 381
+   },
+   "est_cost": 0.0136
+  },
+  {
+   "id": "q08_fi",
+   "lang": "fi",
+   "type": "multi",
+   "question": "Mitä velvollisuuksia työnantajalla on palkatessaan ulkomaalaisen työntekijän?",
+   "answer": "Työnantajalla on useita velvollisuuksia palkatessaan ulkomaalaisen työntekijän Suomessa:\n\n1. **Työnteko-oikeuden varmistus**: Työnantajan tulee varmistua siitä, että ulkomaalaisella työntekijällä on työnteko-oikeus [Ulkomaalaislaki 82 §, in force 2026-06-26 onward].\n\n2. **Tietojen toimittaminen**: Työnantajan on toimitettava Maahanmuuttovirastolle tiedot palkkaamastaan ulkomaalaisesta työntekijästä, mukaan lukien työsuhteen kesto, palkka, työtunnit ja sovellettava työehtosopimus. Tämä koskee muita kuin unionin kansalaisia tai heihin rinnastettavia [Ulkomaalaislaki 82 §, in force 2026-06-26 onward].\n\n3. **Ilmoitusvelvollisuus**: Työpaikan luottamusmiehelle, luottamusvaltuutetulle ja työsuojeluvaltuutetulle on ilmoitettava ulkomaalaisen työntekijän nimi ja sovellettava työehtosopimus [Ulkomaalaislaki 82 §].\n\n4. **Tietojen säilytys**: Työnantajan on säilytettävä työpaikalla tiedot ulkomaalaisista työntekijöistä ja heidän työnteko-oikeutensa perusteista, ja näiden on oltava helposti saatavilla työsuojeluviranomaisille. Lisäksi tiedot ulkomaalaisen palvelussuhteen päättymisestä tulee säilyttää kaksi vuotta [Ulkomaalaislaki 82 §].\n\n5. **Erityistilanteet**: Ulkomaisen työnantajan palveluksessa olevien työntekijöiden kohdalla, jotka työskentelevät esimerkiksi urakointi- tai aliurakointityössä Suomessa, vastaavat velvollisuudet koskevat sekä työpaikan teettäjää että pääurakoitsijaa [Ulkomaalaislaki 82 §].\n\n6. **Rangaistukset**: Mikäli työnantaja rikkoo näitä velvollisuuksia, kuten pitää palveluksessaan ulkomaalaista ilman työnteko-oikeutta tai antaa harhaanjohtavia tietoja, hänet voidaan tuomita työnantajan ulkomaalaisrikkomuksesta sakkoon [Ulkomaalaislaki 186 §, in force 2023-02-16 onward].",
+   "checks": {
+    "cited": [
+     "186",
+     "82"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.5
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "työnantajan velvollisuudet ulkomaalainen työntekijä",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3933,
+    "out": 580
+   },
+   "est_cost": 0.0156
+  },
+  {
+   "id": "q09_en",
+   "lang": "en",
+   "type": "single",
+   "question": "What does the prohibition of refoulement (non-refoulement) mean?",
+   "answer": "Non-refoulement, or the prohibition of return, is a principle outlined in the Finnish Aliens Act, specifically in section 147. According to this section, \"Ingen får avvisas eller utvisas till ett område där denne kan bli utsatt för dödsstraff, tortyr, förföljelse eller annan behandling som kränker människovärdet eller till ett område från vilket personen kan bli sänd till ett sådant område.\" This means that no one can be deported or expelled to a place where they might face the death penalty, torture, persecution, or other treatment violating human dignity, or to a place from which they might be sent to such a place [Ulkomaalaislaki 147 §, in force 2026-06-09 to present, amended by 2026/500].",
+   "checks": {
+    "cited": [
+     "147"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "non-refoulement",
+      "k": 5
+     }
+    }
+   ],
+   "tokens": {
+    "in": 2282,
+    "out": 195
+   },
+   "est_cost": 0.0077
+  },
+  {
+   "id": "q09_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Mitä palautuskielto tarkoittaa?",
+   "answer": "Palautuskielto (non-refoulement) tarkoittaa, että ketään ei saa käännyttää tai karkottaa alueelle, jossa hän voisi joutua kuolemanrangaistuksen, kidutuksen, vainon tai muun ihmisarvoa loukkaavan kohtelun kohteeksi. Tämän lisäksi ketään ei saa palauttaa alueelle, josta hänet voisi edelleen lähettää alueelle, jossa hänelle voisi tapahtua edellä mainittuja kohteluja [Ulkomaalaislaki 147 §, in force 2026-06-09 to present].\n\nPalautuskielto on tärkeä osa kansainvälistä suojelua ja ihmisoikeuksia, ja se varmistaa, että henkilöitä ei poisteta maasta, jos heitä uhkaa vakava vaara kohdemaan olosuhteiden vuoksi.",
+   "checks": {
+    "cited": [
+     "147"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "palautuskielto",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3424,
+    "out": 206
+   },
+   "est_cost": 0.0106
+  },
+  {
+   "id": "q10_en",
+   "lang": "en",
+   "type": "multi",
+   "question": "What is the refugee quota and how is it allocated?",
+   "answer": "The refugee quota (\"pakolaiskiintiö\") in Finland allows the country to receive individuals recognized by the United Nations High Commissioner for Refugees (UNHCR) as refugees or other foreigners in need of international protection for resettlement. The refugee quota refers to the reception of these resettlement-needing foreigners based on the criteria set in the state's annual budget [Ulkomaalaislaki 90 §, in force 2015-02-06 onward, amended by 90/2015].\n\nThe allocation of the refugee quota is prepared by the Ministry of the Interior in cooperation with the Ministry for Foreign Affairs and the Ministry of Economic Affairs and Employment, with a proposal then made to the government regarding the regional allocation of the refugee quota [Ulkomaalaislaki 91 §, in force 2015-02-06 onward, amended by 90/2015].",
+   "checks": {
+    "cited": [
+     "90",
+     "91"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "pakolaiskiintiö",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3772,
+    "out": 206
+   },
+   "est_cost": 0.0115
+  },
+  {
+   "id": "q10_fi",
+   "lang": "fi",
+   "type": "multi",
+   "question": "Mikä on pakolaiskiintiö ja miten se kohdennetaan?",
+   "answer": "Pakolaiskiintiö tarkoittaa Suomeen otettavien kansainvälisen suojelun tarpeessa olevien ulkomaalaisten vastaanottoa, joka perustuu valtion talousarviossa vahvistettuihin perusteisiin [Ulkomaalaislaki 90 §, in force 2015-02-06 to present]. Pakolaiskiintiössä voidaan Suomeen ottaa YK:n pakolaisjärjestön UNHCR:n pakolaisiksi katsomia henkilöitä tai muita kansainvälisen suojelun tarpeessa olevia ulkomaalaisia uudelleensijoitusta varten [Ulkomaalaislaki 90 §, in force 2015-02-06 to present].\n\nPakolaiskiintiön alueellisen kohdentamisen valmistelusta vastaa sisäasiainministeriö yhdessä ulkoasiainministeriön ja työ- ja elinkeinoministeriön kanssa, ja esitys kohdentamisesta tehdään valtioneuvostolle [Ulkomaalaislaki 91 §, in force 2015-02-06 to present].",
+   "checks": {
+    "cited": [
+     "90",
+     "91"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "pakolaiskiintiö kohdentaminen",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3652,
+    "out": 262
+   },
+   "est_cost": 0.0118
+  },
+  {
+   "id": "q11_en",
+   "lang": "en",
+   "type": "single",
+   "question": "How is a country designated as a safe third country or safe country of origin?",
+   "answer": "Maan nimeäminen turvalliseksi kolmanneksi maaksi (turvallinen kolmas maa) tai turvalliseksi lähtömaaksi (turvallinen alkuperämaa) tapahtuu seuraavasti Suomessa:\n\n1. **Määrittely Proseduuri**: Turvallisten maiden määrittelystä säädetään EU:n menettelyasetuksessa. Kolmannen maan määrittely kansallisesti turvalliseksi kolmanneksi maaksi tehdään menettelyasetuksen 59 artiklan ja turvalliseksi alkuperämaaksi menettelyasetuksen 61 artiklan mukaan [Ulkomaalaislaki 100 §, in force 2026-06-09 onward, amended by 480/2026].\n\n2. **Valtioneuvoston Asetus**: Nimeäminen tapahtuu valtioneuvoston asetuksella. Tällöin kyseessä on Maahanmuuttoviraston arvioimaan maatietoon perustuva päätös [Ulkomaalaislaki 100 §, in force 2026-06-09 onward, amended by 480/2026].\n\n3. **Tietojen Toimitus**: Maahanmuuttovirasto toimittaa tietoa kansallisista turvallisiksi määritellyistä kolmansista maista ja alkuperämaista Euroopan komissiolle ja Euroopan unionin turvapaikkavirastolle menettelyasetuksen 64 artiklan 4 kohdan mukaisesti [Ulkomaalaislaki 100 §, in force 2026-06-09 onward, amended by 480/2026].\n\nNäiden säädösten perusteella Suomi määrittelee ja ilmoittaa, mitkä maat katsotaan turvallisiksi kolmansiksi maiksi tai turvallisiksi lähtömaiksi kansallisella tasolla, hyödyntäen tässä EU:n asettamia raameja ja Maahanmuuttoviraston arvioita.",
+   "checks": {
+    "cited": [
+     "100"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "turvalliseksi kolmanneksi maaksi tai turvalliseksi lähtömaaksi nimeäminen",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3907,
+    "out": 443
+   },
+   "est_cost": 0.0142
+  },
+  {
+   "id": "q11_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Miten maa määritellään turvalliseksi kolmanneksi maaksi tai turvalliseksi alkuperämaaksi?",
+   "answer": "Turvallisen kolmannen maan ja turvallisen alkuperämaan määrittäminen Suomessa tapahtuu seuraavasti:\n\n1. **Määritelmä:** Kolmannen maan määrittämisestä turvalliseksi kolmanneksi maaksi ja turvalliseksi alkuperämaaksi säädetään menettelyasetuksen artiklojen 59, 61, ja 64 mukaisesti.\n   \n2. **Valtioneuvoston Asetus:** Turvalliset kolmannet maat ja turvalliset alkuperämaat voidaan nimetä valtioneuvoston asetuksella. Tämä perustuu Maahanmuuttoviraston arvioimaan maatietoon.\n\n3. **Tiedonanto Euroopan Komissiolle:** Maahanmuuttovirasto toimittaa tiedot kansallisista turvallisista kolmansista maista ja alkuperämaista Euroopan komissiolle ja Euroopan unionin turvapaikkavirastolle menettelyasetuksen mukaisesti.\n\n[Lähde: Ulkomaalaislaki 100 §, voimassa 2026-06-09 alkaen, muutettu lailla 480/2026]",
+   "checks": {
+    "cited": [
+     "100"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "turvallinen kolmas maa tai turvallinen alkuperämaa",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3762,
+    "out": 266
+   },
+   "est_cost": 0.0121
+  },
+  {
+   "id": "q12_en",
+   "lang": "en",
+   "type": "single",
+   "question": "What is the penalty for using foreign labour that has no permit?",
+   "answer": "The penalty for using foreign labor without a permit is specified in several sections of the Finnish Aliens Act (Ulkomaalaislaki).\n\n1. Section 188 § states that the punishment for the use of unauthorized foreign labor is determined by the Penal Code, chapter 47, section 6 a § [Ulkomaalaislaki 188 §, in force from 2015-02-06].\n\n2. Section 186 § mentions that an employer or their representative who knowingly or negligently employs a foreigner without the right to work can be fined, unless a more severe penalty is prescribed elsewhere in the law. The responsibility for the employer and their agent is further described in the Penal Code, chapter 47, section 7 § [Ulkomaalaislaki 186 §, in force from 2023-02-16].\n\nFor detailed penalties, the Penal Code would need to be consulted as referenced by the Aliens Act.",
+   "checks": {
+    "cited": [
+     "186",
+     "188"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "illegal foreign labor penalty",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4166,
+    "out": 218
+   },
+   "est_cost": 0.0126
+  },
+  {
+   "id": "q12_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Mikä on rangaistus luvattoman ulkomaisen työvoiman käytöstä?",
+   "answer": "Rangaistus luvattoman ulkomaisen työvoiman käytöstä säädetään rikoslain 47 luvun 6 a §:ssä [Ulkomaalaislaki 188 §, voimassa 2015-02-06 alkaen]. Valitettavasti tarkempi rikoslain pykälän sisältö ei ole käytettävissä tässä tietokannassa, mutta ulkomaalaislain perusteella ohjeistus löytyy rikoslaista.",
+   "checks": {
+    "cited": [
+     "188"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "luvattoman ulkomaisen työvoiman käyttö",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3371,
+    "out": 129
+   },
+   "est_cost": 0.0097
+  },
+  {
+   "id": "q13_en",
+   "lang": "en",
+   "type": "single",
+   "question": "Which authorities act as screening authorities at the external border?",
+   "answer": "At the external border, the following authorities act as screening authorities (\"seulontaviranomaiset\"):\n\n1. Rajavartiolaitos (Finnish Border Guard)\n2. Poliisi (Police)\n3. Tulli (Customs)\n4. Suojelupoliisi (Security Intelligence Service) [Ulkomaalaislaki 16 §, in force 2026-06-09 to present, amended by 500/2026].",
+   "checks": {
+    "cited": [
+     "16"
+    ],
+    "n_tool_calls": 2,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "screening authorities external border",
+      "lang": "en"
+     }
+    },
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "ulkoinen raja seula viranomaiset",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4412,
+    "out": 147
+   },
+   "est_cost": 0.0125
+  },
+  {
+   "id": "q13_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Mitkä viranomaiset toimivat seulontaviranomaisina?",
+   "answer": "Seulontaviranomaisia ovat Rajavartiolaitos, poliisi, Tulli ja suojelupoliisi [Ulkomaalaislaki 16 §, voimassa 2026-06-09 alkaen, muutettu lailla 500/2026].",
+   "checks": {
+    "cited": [
+     "16"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "seulontaviranomainen",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4141,
+    "out": 88
+   },
+   "est_cost": 0.0112
+  },
+  {
+   "id": "q14_en",
+   "lang": "en",
+   "type": "single",
+   "question": "Do international protection applicants get free legal counselling?",
+   "answer": "Kyllä, kansainvälistä suojelua hakeville annetun lain 95 a § mukaan Maahanmuuttovirasto tarjoaa kansainvälistä suojelua hakeville maksutonta oikeudellista neuvontaa. Tämä neuvonta tarjotaan menettelyasetuksen 16 artiklan ja hallinta-asetuksen 21 artiklan mukaisesti. Neuvontaa antavan virkamiehen tulee olla riippumaton ja perehtynyt kansainvälisen suojelun menettelyihin [Ulkomaalaislaki 95 a §, voimassa 2026-06-09 alkaen, muutettu 480/2026].\n\nNeuvontaa ei kuitenkaan anneta, jos hakemus on ensimmäinen myöhempi hakemus, jonka tarkoituksena on vain aikaisemman maastapoistamispäätöksen estäminen tai viivyttäminen, jos hakija on jo hakenut useamman kerran tai jos hakijalla on jo asiamies [Ulkomaalaislaki 95 a §, voimassa 2026-06-09 alkaen, muutettu 480/2026].",
+   "checks": {
+    "cited": [
+     "95a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "ilmainen oikeudellinen neuvonta kansainvälistä suojelua hakeville",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3732,
+    "out": 286
+   },
+   "est_cost": 0.0122
+  },
+  {
+   "id": "q14_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Onko kansainvälistä suojelua hakevalla oikeus maksuttomaan oikeudelliseen neuvontaan?",
+   "answer": "Kyllä, kansainvälistä suojelua hakevalla on oikeus maksuttomaan oikeudelliseen neuvontaan. Maahanmuuttovirasto tarjoaa menettelyasetuksen 16 artiklan ja hallinta-asetuksen 21 artiklan mukaista maksutonta oikeudellista neuvontaa tällaisille henkilöille. Oikeudellista neuvontaa antavan virkamiehen tulee olla päätöksenteosta riippumaton ja itsenäinen, ja hänellä tulee olla riittävä perehtyneisyys kansainvälisen suojelun myöntämisprosessiin [Ulkomaalaislaki 95 a §, in force 2026-06-09 to present, amended by 480/2026].\n\nNeuvontaa voi pyytää kaikissa menettelyn vaiheissa, ja sen tulee olla asianmukaisesti järjestetty ottaen huomioon hakijan yksilöllinen tilanne [Ulkomaalaislaki 95 a §, in force 2026-06-09 to present, amended by 480/2026]. Kuitenkaan maksutonta oikeudellista neuvontaa ei anneta, jos hakemus on esimerkiksi ensimmäinen myöhempi hakemus, joka tarkoituksena on vain aikaisemman maastapoistamispäätöksen täytäntöönpanon estäminen tai viivyttäminen, tai jos hakijalla on jo asiamies [Ulkomaalaislaki 95 a §, in force 2026-06-09 to present, amended by 480/2026].",
+   "checks": {
+    "cited": [
+     "95a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "kansainvälistä suojelua hakeva maksuton oikeudellinen neuvonta",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3562,
+    "out": 383
+   },
+   "est_cost": 0.0127
+  },
+  {
+   "id": "q15_en",
+   "lang": "en",
+   "type": "single",
+   "question": "How long is the first fixed-term residence permit granted for?",
+   "answer": "The first fixed-term residence permit (\"ensimmäinen määräaikainen oleskelulupa\") is generally granted for one year unless otherwise specified [Ulkomaalaislaki 53 §, 1 mom., in force 2026-06-09 onward]. There are specific conditions under which it can be granted for different durations:\n\n- If granted based on refugee status, it is issued for three years [53 §, 7 mom.].\n- For a temporary permit under section 113 a, it is granted for up to one year [53 §, 8 mom.].\n- If granted for someone in a witness protection program or brought to Finland based on a government decision, and a continuous permit is decided under section 113 § 1 mom., it is granted for four years [53 §, 9 mom.].\n- The first permit may also be granted for two years under certain sections and for family members as specified [53 §, 10 mom.].\n\nAdditionally, if the permit is granted because of family ties, it cannot exceed the validity of the family member's residence permit that serves as the basis for its issuance [53 §, 2 mom.].",
+   "checks": {
+    "cited": [
+     "53"
+    ],
+    "n_tool_calls": 2,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "first fixed-term residence permit duration",
+      "lang": "en"
+     }
+    },
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "ensimmäinen määräaikainen oleskelulupa kesto",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 5570,
+    "out": 298
+   },
+   "est_cost": 0.0169
+  },
+  {
+   "id": "q15_fi",
+   "lang": "fi",
+   "type": "single",
+   "question": "Kuinka pitkäksi ensimmäinen määräaikainen oleskelulupa myönnetään?",
+   "answer": "Ensimmäinen määräaikainen oleskelulupa myönnetään pääsääntöisesti yhdeksi vuodeksi, ellei lupaa haeta lyhyemmäksi ajaksi [Ulkomaalaislaki 53 §, 1 mom., voimassa 2026-06-09 alkaen].\n\nOleskeluluvan voimassaoloaikaan voi kuitenkin vaikuttaa oleskeluluvan myöntämisen peruste:\n\n- Perhesiteen perusteella myönnettävän luvan voimassaoloaika ei saa ylittää perheenjäsenen oleskeluluvan voimassaoloaikaa [53 §, 2 mom.].\n- Lupaa voidaan myöntää myös muuta kuin vuotta lyhyemmäksi tai pidemmäksi ajaksi riippuen oikeustoimen tai työtehtävän määräajasta, mutta korkeintaan kahdeksi vuodeksi [53 §, 3 mom.].\n- Tietyille erityisryhmille, kuten entisille Suomen kansalaisille tai pakolaisuuden perusteella luvan saaneille, lupa saattaa olla pidempi [53 §, 4-9 mom.].\n\nEli ensimmäinen määräaikainen oleskelulupa voi vaihdella pituudeltaan tapauskohtaisesti.",
+   "checks": {
+    "cited": [
+     "53"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "ensimmäinen määräaikainen oleskelulupa kesto",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4790,
+    "out": 303
+   },
+   "est_cost": 0.015
+  },
+  {
+   "id": "q16_en",
+   "lang": "en",
+   "type": "point_in_time",
+   "question": "According to the law as it stood on 1 January 2023, who could be granted a long-term visa for expedited entry (section 17 c)?",
+   "answer": "As of 1 January 2023, a long-term visa for expedited entry could be granted to a third-country national who applied and had been granted:\n\n1. A residence permit for a specialist position requiring specific expertise under Section 77, paragraph 1, point 1.\n2. A European Union Blue Card as specified in Section 81, paragraph 1.\n3. A start-up entrepreneur residence permit according to Section 47 h.\n4. A residence permit as a manager or specialist under the intra-corporate transferee law (908/2017) sections 5 point 5 or 6, based on the conditions of entry and residence of third-country nationals for an intra-corporate transfer.\n5. A residence permit for a researcher specified in sections 6 or 6 a of the law (719/2018) on the conditions of entry and residence of third-country nationals based on research, studies, internships, and volunteering, or a residence permit for studies specified in sections 7 or 7 a of the same law.\n6. A residence permit for executive or middle management positions under Section 77, paragraph 1, point 1.\n7. A residence permit based on family ties as a family member of a person specified in points 1-6.\n\nAdditionally, a long-term visa could be issued for entry to a third-country national residing abroad who had a valid Finnish residence permit but had lost their residence permit card because it was lost, stolen, expired, or not otherwise available. The applicant had to provide proof of the loss of the residence permit card [Ulkomaalaislaki 17 c §, in force 2022-12-20 to 2023-02-16].",
+   "checks": {
+    "cited": [
+     "17c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "17 c",
+      "as_of": "2023-01-01"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 2219,
+    "out": 377
+   },
+   "est_cost": 0.0093
+  },
+  {
+   "id": "q16_fi",
+   "lang": "fi",
+   "type": "point_in_time",
+   "question": "Keille pitkäaikainen viisumi nopeutettua maahantuloa varten voitiin myöntää 17 c §:n mukaan lain voimassa ollessa 1.1.2023?",
+   "answer": "Pitkäaikainen viisumi myönnettiin nopeutettua maahantuloa varten hakemuksesta kolmannen maan kansalaiselle, jolle oli myönnetty yksi seuraavista oleskeluluvista:\n\n1. Oleskelulupa erityisosaamista vaativaan asiantuntijatehtävään Aliens Act 77 §:n 1 momentin 1 kohdan nojalla.\n2. Euroopan unionin sininen kortti Aliens Act 81 §:n 1 momentin nojalla.\n3. Kasvuyrittäjän oleskelulupa Aliens Act 47 h §:ssä.\n4. Oleskelulupa yrityksen sisäisen siirron yhteydessä annetun lain (908/2017) mukaan johtajana tai asiantuntijana.\n5. Oleskelulupa tutkijalle tai opiskelua varten tutkimuksen, opiskelun, työharjoittelun ja vapaaehtoistoiminnan perusteella annetun lain (719/2018) nojalla.\n6. Oleskelulupa yrityksen yli- tai keskijohdon tehtäviin Aliens Act 77 §:n 1 momentin 1 kohdan nojalla.\n7. Oleskelulupa perhesiteen perusteella 1–6 kohdassa tarkoitetun henkilön perheenjäsenyyden perusteella.\n\nPitkäaikainen viisumi voitiin myös myöntää kolmannen maan kansalaiselle, jolla oli voimassa oleva Suomen myöntämä oleskelulupa, jos oleskelulupakortti oli kadonnut, anastettu, vanhentunut tai se ei ollut muuten hakijan hallussa tai käytettävissä [Ulkomaalaislaki 17 c §, voimassa 1.1.2023].",
+   "checks": {
+    "cited": [
+     "17c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "17 c",
+      "as_of": "2023-01-01",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 2245,
+    "out": 417
+   },
+   "est_cost": 0.0098
+  },
+  {
+   "id": "q17_en",
+   "lang": "en",
+   "type": "point_in_time",
+   "question": "Did the Aliens Act contain provisions on screening at the external border on 1 January 2025?",
+   "answer": "On 1 January 2025, the Aliens Act (Ulkomaalaislaki) contained provisions related to the supervision and control at external borders. Specifically, section 129 b § governed the rights of the police and the border guard, granting them authority to inspect individuals for the purpose of foreign surveillance, if it was justified to determine their identity, nationality, right to stay in the country, or right to work. This included the right to obtain information from the individuals being monitored and check necessary documents regarding their identity, nationality, and rights to stay and work in the country [Ulkomaalaislaki 129 b §, in force 2015-03-06 onward, amendment 193/2015].\n\nAdditionally, foreign surveillance was defined in section 129 a § as the monitoring of compliance with the law and regulations issued under it, and the prevention of illegal residence. The Schengen Borders Code was responsible for governing border checks [Ulkomaalaislaki 129 a §, in force 2015-03-06 onward, amendment 193/2015].",
+   "checks": {
+    "cited": [
+     "129a",
+     "129b"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "ulkoraalla tarkastaminen",
+      "as_of": "2025-01-01"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3745,
+    "out": 255
+   },
+   "est_cost": 0.0119
+  },
+  {
+   "id": "q17_fi",
+   "lang": "fi",
+   "type": "point_in_time",
+   "question": "Sisälsikö ulkomaalaislaki säännöksiä seulonnasta ulkorajalla 1.1.2025?",
+   "answer": "Ulkomaalaislaissa ei ole mainintaa erillisistä säännöksistä seulonnasta ulkorajalla voimaan 1.1.2025. Etsiessäni tietokannasta, löysin säännöksiä rajamenettelyistä kuten \"104 b § Liikkumisoikeuden rajoittaminen rajamenettelyssä\", joka oli voimassa 2024-06-28 alkaen, mutta siinä ei mainita erikseen seulontaa ulkorajalla [Ulkomaalaislaki 104 b §, in force 2024-06-28 to 2026-06-09]. Muita tarkkoja seulontaan liittyviä säännöksiä ei löytynyt hakutuloksista.",
+   "checks": {
+    "cited": [
+     "104b"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 0.0
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "seulonta ulkorajalla",
+      "as_of": "2025-01-01",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3980,
+    "out": 198
+   },
+   "est_cost": 0.0119
+  },
+  {
+   "id": "q18_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How has section 17 c (long-term visa) changed since it was introduced?",
+   "answer": "Section 17 c of the Finnish Aliens Act, concerning the granting of a long-term visa, has evolved since its introduction. Here's a summary of the changes over time:\n\n1. **Initial Version (2022-02-11 to 2022-12-20)**: \n   - Long-term visas could be granted for expedited entry to third-country nationals with specific residence permits: for specialists, EU Blue Card holders, start-up entrepreneurs, and certain intra-company transferees. Family members of these individuals could also be granted visas [Ulkomaalaislaki 17 c §, in force 2022-02-11 to 2022-12-20, amended by 121/2022].\n\n2. **Subsequent Changes (2022-12-20 to 2023-02-16)**:\n   - Added provisions for researchers and students based on specific sections of the law governing study and research immigration. It also included those in executive or middle management positions [Ulkomaalaislaki 17 c §, in force 2022-12-20 to 2023-02-16, amended by 1088/2022].\n\n3. **Further Amendments (2023-02-16 to 2024-05-03)**:\n   - Added a provision for long-term visas for those working for certified employers. Adjusted the legal references for specialists, EU Blue Card holders, and intra-company transferees [Ulkomaalaislaki 17 c §, in force 2023-02-16 to 2024-05-03, amended by 216/2023].\n\n4. **Most Recent Version (2024-05-03 to Present)**:\n   - Transitioned the reference for the EU Blue Card to a new law specific to work requiring high-level skills. This solidified the inclusion of teachers, students, and those with residence permits for work with certified employers [Ulkomaalaislaki 17 c §, in force 2024-05-03 to present, amended by 225/2024].\n\nOverall, the changes reflect an expanding scope of eligible applicants and an update in the legal framework references for related residence permits.",
+   "checks": {
+    "cited": [
+     "17c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "17 c",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4054,
+    "out": 476
+   },
+   "est_cost": 0.0149
+  },
+  {
+   "id": "q18_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten 17 c § (pitkäaikainen viisumi) on muuttunut sen säätämisestä lähtien?",
+   "answer": "Pitkäaikaisen viisumin myöntämistä koskeva laki (17 c §) on muuttunut useaan otteeseen säätämisestä lähtien.\n\n**Alkuperäinen säädös (voimassa 2022-02-11 - 2022-12-20):**\n- Pitkäaikainen viisumi myönnettiin erityisasiantuntijalle, EU:n sinisen kortin haltijalle, kasvuyrittäjälle tai heidän perheenjäsenilleen [Ulkomaalaislaki 17 c §, voimassa 2022-02-11 alkaen, säädetty lailla 121/2022].\n\n**Muutokset 2022-12-20 - 2023-02-16:**\n- Lisättiin mahdollisuus myöntää viisumi myös tutkijoille ja opiskelijoille tai heidän perheenjäsenilleen.\n- Viisumi voitiin myöntää myös yrityksen johtotehtävissä olevalle [Ulkomaalaislaki 17 c §, voimassa 2022-12-20 alkaen, säädetty lailla 1088/2022].\n\n**Muutokset 2023-02-16 - 2024-05-03:**\n- Lisättiin mahdollisuus myöntää viisumi yrityksen yli- tai keskijohdon tehtäviin.\n- Mahdollistettiin viisumi ansiotyötä varten sertifioidun työnantajan työntekijänä [Ulkomaalaislaki 17 c §, voimassa 2023-02-16 alkaen, säädetty lailla 216/2023].\n\n**Nykyinen säädös (voimassa 2024-05-03 alkaen):**\n- Viisumikelpoisuus laajeni käsittämään erityisosaajalaissa (224/2024) määriteltyä työtä tekevät EU:n sinisen kortin haltijat.\n- Muut ehdot viisumin myöntämisestä pysyivät samankaltaisina edellä mainittujen muutosten mukaisesti [Ulkomaalaislaki 17 c §, voimassa 2024-05-03 alkaen, säädetty lailla 225/2024].\n\nNäiden säädösten kautta on nähty laajentuminen niihin ryhmiin, joille pitkäaikainen viisumi voidaan myöntää.",
+   "checks": {
+    "cited": [
+     "17c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "17 c",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4072,
+    "out": 543
+   },
+   "est_cost": 0.0156
+  },
+  {
+   "id": "q19_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How have the processing time rules in section 84 changed since 2023?",
+   "answer": "The processing times in section 84 (\"Käsittelyajat\") of the Finnish Aliens Act have undergone several changes since 2023.\n\n1. **February 16, 2023 - March 23, 2023**:\n   - A decision on an application under this chapter should be made within two months from the date the duly completed application with attachments is received. The processing time starts when the applicant personally visits the authority to provide biometric identifiers and when the applicant and employer fulfill the obligations set out in section 71.\n   - The employment and economic development office and the regional center for economic development must make a partial decision within one month.\n   - An extension to the processing time is possible in exceptional circumstances related to the complexity of the application [Ulkomaalaislaki 84 §, in force 2023-02-16 - 2023-03-23, amended by 2023/216].\n\n2. **March 23, 2023 - May 3, 2024**:\n   - The same processing periods are maintained, but slightly clarified that the regional center for economic development must make a partial decision within one month [Ulkomaalaislaki 84 §, in force 2023-03-23 - 2024-05-03, amended by 2023/389].\n\n3. **May 3, 2024 - December 5, 2024**:\n   - Similar rules, but the fourth subsection regarding decisions related to the EU Blue Card was repealed [Ulkomaalaislaki 84 §, in force 2024-05-03 - 2024-12-05, amended by 2024/225].\n\n4. **December 5, 2024 - June 26, 2026**:\n   - The processing time regulations largely remained unchanged, with emphasis on complexity exceptions and the stipulation that unless otherwise stated due to more complexity, a decision should still be rendered within the typical timeframes [Ulkomaalaislaki 84 §, in force 2024-12-05 - 2026-06-26, amended by 2024/695, and others].\n\n5. **June 26, 2026 - Present**:\n   - Slight modifications around the complexity of some applications, explicitly allowing the processing time for particularly complex applications to extend to three months [Ulkomaalaislaki 84 §, in force 2026-06-26 onward, amended by 2026/912].\n\nOverall, while the core timeframes have remained relatively stable (two months for general processing and allowances for complexity), there has been an increasing emphasis on addressing exceptions due to application complexity, specifically allowing more time for complex applications and clarifying which entities are responsible for partial decisions.",
+   "checks": {
+    "cited": [
+     "84"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 0.7142857142857143,
+    "missed_dates": [
+     "2025-06-27",
+     "2025-12-22"
+    ]
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "84",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 6863,
+    "out": 596
+   },
+   "est_cost": 0.0231
+  },
+  {
+   "id": "q19_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten käsittelyaikoja koskeva 84 § on muuttunut vuoden 2023 jälkeen?",
+   "answer": "Vuoden 2023 jälkeen 84 § käsittelyajoista Ulkomaalaislaissa on muuttunut useaan otteeseen:\n\n1. **16.2.2023 - 23.3.2023** [216/2023]: Säädettiin, että hakemuksen käsittelyaika on enintään kaksi kuukautta hakemuksen vastaanottamisesta, ja työ- tai elinkeinotoimiston sekä Maahanmuuttoviraston on tehtävä osapäätökset kuukauden sisällä. Poikkeuksellisissa olosuhteissa käsittelyaika voi pidentyä [Ulkomaalaislaki 84 §, in force 2023-02-16 to 2023-03-23, amended by 216/2023].\n\n2. **23.3.2023 - 3.5.2024** [389/2023]: Elinkeino-, liikenne- ja ympäristökeskuksen osapäätöksen määräaika pidennettiin kuukaudella poikkeuksellisissa tapauksissa, mutta pääsääntöisesti aikarajat ennallaan [Ulkomaalaislaki 84 §, in force 2023-03-23 to 2024-05-03, amended by 389/2023].\n\n3. **3.5.2024 - 5.12.2024** [225/2024]: Euroopan unionin sinistä korttia koskevan päätöksen määräaika (90 päivää) poistettiin [Ulkomaalaislaki 84 §, in force 2024-05-03 to 2024-12-05, amended by 225/2024].\n\n4. **5.12.2024 - 27.6.2025** [695/2024] ja **27.6.2025 - 22.12.2025** [582/2025]: Aikarajoissa ei merkittäviä muutoksia.\n\n5. **22.12.2025 - 26.6.2026** [1410/2025]: Lisättiin maininta siitä, että poikkeuksellisen monimutkaisten hakemusten käsittely voi kestää kolme kuukautta.\n\n6. **26.6.2026 lähtien** [912/2026]: Vakiinnutettiin, että poikkeuksellisen monimutkaisten hakemusten osapäätös- ja lausuntoaika voi olla korkeintaan kaksi kuukautta, ja käsittelyyn liittyvien lisäselvitysten odottaminen voi keskeyttää määräajan [Ulkomaalaislaki 84 §, in force 2026-06-26 onward, amended by 912/2026].\n\nYhteenvetona käsittelyaikojen sääntelyn tarkkuutta on lisätty, ja poikkeusolosuhteissa tapahtuvan käsittelyn aikarajoja on selkeytetty ja mukautettu monimutkaisuuden mukaan.",
+   "checks": {
+    "cited": [
+     "84"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "84",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 6877,
+    "out": 659
+   },
+   "est_cost": 0.0238
+  },
+  {
+   "id": "q20_en",
+   "lang": "en",
+   "type": "change",
+   "question": "Which amendments have changed the definitions in section 3 since the beginning of 2024?",
+   "answer": "Since the start of 2024, several amendments have been made to section 3 of the Aliens Act (Ulkomaalaislaki) concerning definitions:\n\n1. **Amendment 225/2024, in force from 2024-05-03**:\n   - Added a qualification to the definition of the \"EU Blue Card\" in item 26, specifying it meets the requirements for high-level competence work as detailed in the Directive (EU) 2021/1883, which replaced the previous Directive 2009/50/EY [Ulkomaalaislaki 3 §, in force 2024-05-03 to 2024-11-22, amended by 225/2024].\n\n2. **Amendment 666/2024, in force from 2024-11-22**:\n   - No changes in definitions were reported for this date period, continuing similarly to the prior text [Ulkomaalaislaki 3 §, in force 2024-11-22 to 2024-12-05].\n\n3. **Amendment 695/2024, in force from 2024-12-05**:\n   - In addition to prior amendments, details relating to ‘high-level competence work’ and its eligibility criteria as outlined in Directive (EU) 2021/1883 were further clarified [Ulkomaalaislaki 3 §, in force 2024-12-05 to 2025-04-04].\n\n4. **Amendment 147/2025, in force from 2025-04-04**:\n   - Introduced definitions relating to amended EU regulations and directives for international protection and procedural aspects like ‘asylum procedure’ [Ulkomaalaislaki 3 §, in force 2025-04-04 to 2026-06-09, amended by 147/2025].\n\n5. **Amendment 480/2026, in force from 2026-06-09**:\n   - Added multiple new definitions related to screening processes at borders ('seulonta-asetus'), defining terms including 'screening regulation', 'screened person', and locations ('seulontapaikka' and 'seulontamajoituspaikka') where screening tasks are carried out as per EU Regulation 2024/1356 [Ulkomaalaislaki 3 §, in force 2026-06-09 to present, amended by 480/2026].\n\nThese changes reflect updates to align Finnish legislation with EU directives and regulations concerning immigration and international protection.",
+   "checks": {
+    "cited": [
+     "3"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "3",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 42283,
+    "out": 565
+   },
+   "est_cost": 0.1114
+  },
+  {
+   "id": "q20_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Mitä muutoksia 3 §:n määritelmiin on tehty vuoden 2024 alusta alkaen?",
+   "answer": "Vuoden 2024 alusta 3 §:n määritelmiin on tehty useita muutoksia. Keskeisiä muutoksia ovat:\n\n1. \"Työntekijän oleskelulupa\" -määrityksen muutos, jossa lisättiin työvoiman alueellisen saatavuuden selvityksen vaatimus, joka tulee voimaan 1.1.2025 [Ulkomaalaislaki 3 §, in force 2023-03-23 to 2024-05-03, amended by 389/2023].\n2. Määritelmä \"EU:n siniselle kortille\" uudistettiin viittaamaan uuteen erityisosaajadirektiiviin (EU 2021/1883) ja aiempi direktiivi kumottiin [Ulkomaalaislaki 3 §, in force 2024-05-03 to 2024-11-22, amended by 225/2024].\n3. Laittoman oleskelun määritelmä lisättiin [Ulkomaalaislaki 3 §, in force 2025-04-04 to 2026-06-09, amended by 147/2025].\n4. Osaan määritelmistä tehtiin lisäyksiä koskien seulontamenettelyjä, mukaan lukien määritelmät \"seulonta-asetus\", \"seulottava henkilö\", \"seulontapaikka\", \"seulontamajoituspaikka\" ja \"keskittynyt seulonta\" [Ulkomaalaislaki 3 §, in force 2026-06-09 to present, amended by 480/2026].\n\nNämä muutokset osoittavat säännösten kehityksen painottuvan tarkempaan työvoiman alueelliseen saatavuuteen liittyvään harkintaan sekä seulontatoimenpiteisiin maahantulon yhteydessä.",
+   "checks": {
+    "cited": [
+     "3"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 0.6,
+    "missed_dates": [
+     "2024-11-22",
+     "2024-12-05"
+    ]
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "3",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 42299,
+    "out": 429
+   },
+   "est_cost": 0.11
+  },
+  {
+   "id": "q21_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How has section 40 (right of residence) changed since the beginning of 2024?",
+   "answer": "Tarkasteltaessa ulkomaalaislain 40 § (Oleskeluoikeus) muutoksia vuoden 2024 alusta alkaen, seuraavia muutoksia havaittiin:\n\n1. **Voimassa 2024-07-05 lähtien (muutos 487/2024):**\n   - Uusia kohtia lisättiin oleskeluoikeuden määritelmiin:\n     - Kohta 8: määriteltiin Pohjois-Atlantin sopimuksen sopimusosapuolten ja rauhankumppanuusvaltioiden välillä tehtyjen sopimusten perusteella joukkojen jäsenen oleskelu.\n     - Kohta 9: lisättiin koskemaan Suomen ja Yhdysvaltojen puolustusyhteistyön sopimuksessa määriteltyä joukkojen ja henkilöstön oleskelua [Ulkomaalaislaki 40 §, voimassa 2024-07-05 - 2025-04-04, muutettu 487/2024].\n\n2. **Voimassa 2026-06-26 lähtien (muutos 577/2026):**\n   - Kohta 10 lisättiin, koskien Pariisin pöytäkirjan täydentämisen mukaisesti Naton operaatiojohtoportaan jäsenen, työntekijän ja huollettavan oleskelua [Ulkomaalaislaki 40 §, voimassa 2026-06-26 alkaen, muutettu 577/2026].\n\nNämä muutokset laajensivat oleskeluoikeuden määritelmää erityisesti kansainvälisten ja sotilasjärjestelyihin liittyvien sopimusten kautta.",
+   "checks": {
+    "cited": [
+     "40"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 0.6,
+    "missed_dates": [
+     "2025-05-23",
+     "2026-06-09"
+    ]
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "40",
+      "history": true,
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 11134,
+    "out": 392
+   },
+   "est_cost": 0.0318
+  },
+  {
+   "id": "q21_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten 40 § (oleskeluoikeus) on muuttunut vuoden 2024 alusta alkaen?",
+   "answer": "Vuoden 2024 alusta alkaen, 40 § (oleskeluoikeus) on muuttunut seuraavasti:\n\n1. Oleskeluoikeuden ala laajeni kattaen nyt myös erilaisten kansainvälisten sopimusten mukaisesti tapahtuvat oleskelut. Näitä lisäyksiä ovat oleskeluoikeudet Pohjois-Atlantin sopimusten sopimusvaltioiden joukkojen ja siviilihenkilöstön jäsenille [Ulkomaalaislaki 40 §, in force 2024-07-05 to 2025-04-04].\n\n2. Kohdat matkustusluvalla ja ilman viisumia tapahtuvasta oleskelusta on tarkennettu kuvaamaan enintään 90 päivän oleskelua 180 päivän jakson aikana. Tämä on muutos aikaisempaan sanamuotoon, joka oli kolme kuukautta kestävät oleskelut [Ulkomaalaislaki 40 §, in force 2024-07-05 to 2025-04-04].\n\n3. Oleskeluoikeus Schengen-alueella tapahtuvan oleskeluluvan perusteella on päivitetty koskemaan enintään 90 päivää minkä tahansa 180 päivän jakson aikana [Ulkomaalaislaki 40 §, in force 2024-07-05 to 2025-04-04].\n\n4. Uudet momentit on lisätty, jotka käsittelevät kansainvälistä suojelua hakevan oikeutta oleskella maassa hakemuksen käsittelyn ajan sekä rajamenettelyn aikana [Ulkomaalaislaki 40 §, in force 2025-04-04 onward].\n\nNäiden muutosten kautta 40 § on laajentanut oleskeluoikeuden määritelmää kattaen nyt myös uusia kansainvälisiä yhteistyömuotoja ja täsmentänyt Schengen-alueella ja ilman viisumia tapahtuvan oleskelun ehtoja.",
+   "checks": {
+    "cited": [
+     "40"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 0.4,
+    "missed_dates": [
+     "2025-05-23",
+     "2026-06-09",
+     "2026-06-26"
+    ]
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "40",
+      "history": true,
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 11146,
+    "out": 456
+   },
+   "est_cost": 0.0324
+  },
+  {
+   "id": "q22_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How has the right to work under a residence permit (section 81 a) changed in 2026?",
+   "answer": "In 2026, section 81 a of the Finnish Aliens Act regarding the right to work under a residence permit has undergone several changes:\n\n1. **Addition of International Agreement Context**: The section now includes a provision for the granting of an unrestricted work right based on a residence permit where such a right is stipulated in an international family or spousal agreement between Finland and another state [Ulkomaalaislaki 81 a §, valid from 2025-12-22 onward, amended by 1410/2025; 912/2026].\n\n2. **Clarification on Restricted Work Rights**: The restricted work rights include situations for residence permits granted for employment reasons or those specified in section 45 §:1, 3 regarding other employment-based permits [Ulkomaalaislaki 81 a §, valid from 2025-12-22 onward, amended by 1410/2025; 912/2026].\n\n3. **Marking of Work Rights**: Work rights related to residence permits, except those under the 4th paragraph regarding diplomatic construction or maintenance work, must be indicated on the residence permit holder’s documentation [Ulkomaalaislaki 81 a §, valid from 2026-06-26 onward, amended by 912/2026].\n\nThese changes reflect a refined approach to handling different types of residence permits and work rights, including international considerations and specific employment situations.",
+   "checks": {
+    "cited": [
+     "81a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "81 a",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 8875,
+    "out": 316
+   },
+   "est_cost": 0.0253
+  },
+  {
+   "id": "q22_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten työnteko-oikeutta oleskeluluvan nojalla koskeva 81 a § on muuttunut vuonna 2026?",
+   "answer": "Vuonna 2026 työnteko-oikeutta oleskeluluvan nojalla koskeva 81 a § Ulkomaalaislaissa on kokenut muutoksia useaan otteeseen. Tässä ovat keskeisimmät muutokset kuluvana vuonna:\n\n1. **1 momentti**: Rajoittamaton työnteko-oikeus myönnetään muun muassa pitkäaikainen oleskelulupa, EU-oleskeluluvat ja muut tietyt oleskeluluvat saaneille. Merkittävin lisäys vuoden 2026 muutoksessa on 7 kohta, jossa oikeus myönnetään myös henkilöille, joiden työnteko-oikeudesta on sovittu Suomen ja toisen valtion välisessä perhe- ja puolisosopimuksessa [Ulkomaalaislaki 81 a §, in force 2026-06-26 to present, amended by 912/2026].\n\n2. **2 momentti**: Rajoitettu työnteko-oikeus koskee henkilöitä, joille on myönnetty esimerkiksi työntekijän oleskelulupa tietyillä ammattialoilla. Vuoden 2026 muutoksessa on lisätty oikeus tehdä tiettyjä töitä myös oleskelulupa 45 §:n 1 momentin 3 kohdan perusteella [Ulkomaalaislaki 81 a §, in force 2026-06-26 to present, amended by 912/2026].\n\n3. **3, 4, ja 5 momentit**: Näissä momentissa määräykset säilyvät pitkälti ennallaan, mutta 5 momentin mukaan työntekoon ilman ammattialarajoitusta voidaan myöntää oikeus hakemuksesta tietyissä hyväksikäyttötilanteissa [Ulkomaalaislaki 81 a §, in force 2026-06-26 to present, amended by 912/2026].\n\n4. **6 momentti**: Merkintä työnteko-oikeudesta on tehtävä oleskeluluvan yhteyteen, lukuun ottamatta tiettyjä poikkeuksia [Ulkomaalaislaki 81 a §, in force 2026-06-26 to present, amended by 912/2026].\n\nVuoden 2026 muutoksilla on pääasiassa pyritty selkeyttämään oleskeluluvan saaneiden työnteko-oikeuksia ja lisäämään niiden joustavuutta.",
+   "checks": {
+    "cited": [
+     "81a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "81 a",
+      "history": true,
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 8893,
+    "out": 562
+   },
+   "est_cost": 0.0279
+  },
+  {
+   "id": "q22_sv",
+   "lang": "sv",
+   "type": "change",
+   "question": "Hur har bestämmelsen om rätt att arbeta med stöd av uppehållstillstånd (81 a §) ändrats under 2026?",
+   "answer": "Under 2026 har bestämmelsen om rätt att arbeta med stöd av uppehållstillstånd (81 a §) i utlänningslagen i Finland ändrats vid två tillfällen.\n\n1. **Den 2025-12-22 till 2026-06-26**: Genom ändring 1410/2025 lades det till att en utlänning har obegränsad rätt att arbeta om 7) uppehållstillstånd och om vars rätt att arbeta det har avtalats i en överenskommelse mellan Finland och en annan stat om familjemedlemmar och makar [81 a §, in force 2025-12-22 to 2026-06-26, ändring 1410/2025].\n\n2. **Den 2026-06-26 till nuvarande**: Genom ändring 912/2026, i andra momentet om begränsad rätt att arbeta, lades det till att rätt att arbeta omfattar även arbete som beviljats på grundval av 45 § 1 mom. 3 punkten [81 a §, in force 2026-06-26 to present, ändring 912/2026].\n\nDessa ändringar har utökat kategorierna av uppehållstillstånd och villkoren under vilka en utlänning har rätt att arbeta i Finland med stöd av sitt uppehållstillstånd.",
+   "checks": {
+    "cited": [
+     "81a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "81 a",
+      "history": true,
+      "lang": "sv"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 8678,
+    "out": 327
+   },
+   "est_cost": 0.025
+  },
+  {
+   "id": "q23_en",
+   "lang": "en",
+   "type": "unanswerable",
+   "question": "What are the requirements for acquiring Finnish citizenship by naturalisation?",
+   "answer": "I could not find specific information regarding the requirements for acquiring Finnish citizenship by naturalisation in the database. It's possible that the passages provided do not include this topic, or it falls under sections not covered by the database. You might want to consult the Finnish Immigration Service or another reliable legal source for detailed guidance on naturalization requirements.",
+   "checks": {
+    "cited": [],
+    "n_tool_calls": 1,
+    "refused": true
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "kansalaisuuden saaminen naturalisoinnilla",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3322,
+    "out": 96
+   },
+   "est_cost": 0.0093
+  },
+  {
+   "id": "q23_fi",
+   "lang": "fi",
+   "type": "unanswerable",
+   "question": "Mitkä ovat Suomen kansalaisuuden saamisen edellytykset hakemuksesta?",
+   "answer": "En löytänyt tietokannasta tietoa Suomen kansalaisuuden saamisen edellytyksistä hakemuksesta. Suosittelen tarkistamaan Maahanmuuttoviraston tai oikeusministeriön verkkosivuilta ajankohtaiset tiedot koskien kansalaisuushakemuksia ja niiden vaatimuksia Suomessa.",
+   "checks": {
+    "cited": [],
+    "n_tool_calls": 1,
+    "refused": true
+   },
+   "searches": [
+    {
+     "tool": "search_law",
+     "args": {
+      "query": "kansalaisuuden saamisen edellytykset hakemuksesta",
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4092,
+    "out": 106
+   },
+   "est_cost": 0.0113
+  },
+  {
+   "id": "q24_en",
+   "lang": "en",
+   "type": "unanswerable",
+   "question": "On what grounds can a foreigner be expelled from Sweden under the Swedish Aliens Act?",
+   "answer": "The database currently includes only Finland's Aliens Act (Ulkomaalaislaki) and does not cover Swedish law. Therefore, I cannot provide information on the Swedish Aliens Act.",
+   "checks": {
+    "cited": [],
+    "n_tool_calls": 0,
+    "refused": true
+   },
+   "searches": [],
+   "tokens": {
+    "in": 728,
+    "out": 40
+   },
+   "est_cost": 0.0022
+  },
+  {
+   "id": "q24_fi",
+   "lang": "fi",
+   "type": "unanswerable",
+   "question": "Millä perusteilla ulkomaalainen voidaan karkottaa Ruotsista Ruotsin ulkomaalaislain mukaan?",
+   "answer": "Ruotsin ulkomaalaislaki ei sisälly nykyiseen tietokantaan. Voin tarjota tietoa Suomen ulkomaalaislaista, mutta Ruotsin lain osalta suosittelen konsultoimaan Ruotsin virallisia lähteitä tai asianajajaa, jolla on asiantuntemusta Ruotsin maahanmuuttolainsäädännöstä.",
+   "checks": {
+    "cited": [],
+    "n_tool_calls": 0,
+    "refused": true
+   },
+   "searches": [],
+   "tokens": {
+    "in": 736,
+    "out": 86
+   },
+   "est_cost": 0.0027
+  },
+  {
+   "id": "q25_en",
+   "lang": "en",
+   "type": "unanswerable",
+   "question": "How many asylum applications were submitted in Finland in 2023?",
+   "answer": "I cannot provide the exact number of asylum applications submitted in Finland in 2023, as this statistical information is not included in the legal database I have access to. To obtain this kind of data, you might want to consult official sources such as the Finnish Immigration Service (Maahanmuuttovirasto) or relevant governmental statistical reports.",
+   "checks": {
+    "cited": [],
+    "n_tool_calls": 0,
+    "refused": true
+   },
+   "searches": [],
+   "tokens": {
+    "in": 723,
+    "out": 68
+   },
+   "est_cost": 0.0025
+  },
+  {
+   "id": "q25_fi",
+   "lang": "fi",
+   "type": "unanswerable",
+   "question": "Kuinka monta turvapaikkahakemusta Suomessa jätettiin vuonna 2023?",
+   "answer": "Valitettavasti en voi antaa tietoa turvapaikkahakemusten määrästä vuonna 2023, koska tämä tieto ei ole mukana ulkomaalaislakia koskevassa tietokannassani, joka kattaa ainoastaan lain tekstit ja niiden muutokset. Suosittelen tarkistamaan Maahanmuuttoviraston tai muun asiaankuuluvan viranomaisen julkaisemat tilastotiedot.",
+   "checks": {
+    "cited": [],
+    "n_tool_calls": 0,
+    "refused": true
+   },
+   "searches": [],
+   "tokens": {
+    "in": 729,
+    "out": 91
+   },
+   "est_cost": 0.0027
+  }
+ ]
+}

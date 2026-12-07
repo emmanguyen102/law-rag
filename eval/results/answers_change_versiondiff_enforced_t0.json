@@ -1,0 +1,376 @@
+{
+ "model": "gpt-4o",
+ "n": 11,
+ "tokens": {
+  "in": 83497,
+  "out": 5764
+ },
+ "est_cost": 0.2664,
+ "summary": {
+  "citations_backed": {
+   "n": 11,
+   "mean": 1.0
+  },
+  "gold_cited": {
+   "n": 11,
+   "mean": 1.0
+  },
+  "change_recall": {
+   "n": 11,
+   "mean": 0.932
+  }
+ },
+ "rows": [
+  {
+   "id": "q18_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How has section 17 c (long-term visa) changed since it was introduced?",
+   "answer": "Section 17 c of the Aliens Act, concerning the granting of long-term visas, has undergone several changes since its introduction. Here is a summary of the changes over time:\n\n1. **Initial Version (2022-02-11 to 2022-12-20)**:\n   - Long-term visas were granted for expedited entry to third-country nationals with specific residence permits, such as for expert tasks requiring special skills, EU Blue Card holders, startup entrepreneurs, and certain intra-company transferees. Family members of these individuals could also receive visas based on family ties [Ulkomaalaislaki 17 c §, in force 2022-02-11 to 2022-12-20, amendment 121/2022].\n\n2. **Second Version (2022-12-20 to 2023-02-16)**:\n   - The section heading was simplified.\n   - The eligibility criteria were expanded to include residence permits for researchers and students, and for senior or middle management positions.\n   - A new provision allowed for long-term visas for third-country nationals abroad with a valid Finnish residence permit if their residence permit card was lost, stolen, expired, or otherwise unavailable [Ulkomaalaislaki 17 c §, in force 2022-12-20 to 2023-02-16, amendment 1088/2022].\n\n3. **Third Version (2023-02-16 to 2024-05-03)**:\n   - Adjustments were made to the sections referenced for residence permits, reflecting changes in the law.\n   - Added eligibility for employees of certified employers.\n   - The provision for family members was updated to reflect the new numbering of eligibility criteria [Ulkomaalaislaki 17 c §, in force 2023-02-16 to 2024-05-03, amendment 216/2023].\n\n4. **Current Version (2024-05-03 to present)**:\n   - The reference for the EU Blue Card was updated to align with the new law on high-skilled work [Ulkomaalaislaki 17 c §, in force 2024-05-03 to present, amendment 225/2024].\n\nThese changes reflect a broadening of eligibility criteria and adjustments to align with other legislative updates.",
+   "checks": {
+    "cited": [
+     "17c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "17 c",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3052,
+    "out": 496
+   },
+   "est_cost": 0.0126
+  },
+  {
+   "id": "q18_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten 17 c § (pitkäaikainen viisumi) on muuttunut sen säätämisestä lähtien?",
+   "answer": "17 c § (pitkäaikainen viisumi) on muuttunut useita kertoja sen säätämisestä lähtien. Tässä ovat muutokset eri ajankohtina:\n\n1. **Voimassa 2022-02-11 - 2022-12-20**: Alkuperäinen säädös myönsi pitkäaikaisen viisumin erityisasiantuntijoille, kasvuyrittäjille ja heidän perheenjäsenilleen, joilla oli tiettyjä oleskelulupia [Ulkomaalaislaki 17 c §, in force 2022-02-11 to 2022-12-20, amendment 121/2022].\n\n2. **Voimassa 2022-12-20 - 2023-02-16**: Muutettiin viisumin myöntämisperusteita ja lisättiin uusi momentti, joka mahdollisti viisumin myöntämisen ulkomailla oleskelevalle, jos oleskelulupakortti oli kadonnut tai vanhentunut [Ulkomaalaislaki 17 c §, in force 2022-12-20 to 2023-02-16, amendment 1088/2022].\n\n3. **Voimassa 2023-02-16 - 2024-05-03**: Muutettiin oleskelulupien viittauksia ja lisättiin uusia perusteita, kuten oleskelulupa sertifioidun työnantajan työntekijänä [Ulkomaalaislaki 17 c §, in force 2023-02-16 to 2024-05-03, amendment 216/2023].\n\n4. **Voimassa 2024-05-03 - nykyhetki**: EU:n sinisen kortin viittaus muutettiin erityisosaajalain mukaiseksi [Ulkomaalaislaki 17 c §, in force 2024-05-03 to present, amendment 225/2024].\n\nNäiden muutosten myötä pitkäaikaisen viisumin myöntämisperusteet ja viittaukset eri oleskelulupiin ovat tarkentuneet ja laajentuneet.",
+   "checks": {
+    "cited": [
+     "17c"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "17 c",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 3070,
+    "out": 497
+   },
+   "est_cost": 0.0126
+  },
+  {
+   "id": "q19_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How have the processing time rules in section 84 changed since 2023?",
+   "answer": "Since 2023, section 84 of the Aliens Act (Ulkomaalaislaki) has undergone several changes regarding processing times:\n\n1. **February 16, 2023 - March 23, 2023**: The section was renamed to \"Käsittelyajat\" (Processing Times). It introduced a requirement for decisions on applications to be made within two months from the receipt of a properly completed application. The processing time starts when the applicant provides biometric identifiers and fulfills obligations under section 71. The Employment and Economic Development Office and the Centre for Economic Development, Transport and the Environment must make a partial decision within one month. Business Finland must provide a statement on growth entrepreneur's extension permits within one month. The Finnish Immigration Service must make a decision within one month after receiving a partial decision or statement. Longer processing times are possible in exceptional circumstances related to the complexity of the application [Ulkomaalaislaki 84 §, in force 2023-02-16 to 2023-03-23, amendment 216/2023].\n\n2. **March 23, 2023 - May 3, 2024**: The requirement for the Finnish Immigration Service to make a decision within one month after receiving a partial decision or statement was reiterated [Ulkomaalaislaki 84 §, in force 2023-03-23 to 2024-05-03, amendment 389/2023].\n\n3. **May 3, 2024 - December 5, 2024**: The provision regarding the EU Blue Card decision timeframe was removed [Ulkomaalaislaki 84 §, in force 2024-05-03 to 2024-12-05, amendment 225/2024].\n\n4. **December 5, 2024 - June 27, 2025**: The requirement for partial decisions and statements to be made within one month was removed [Ulkomaalaislaki 84 §, in force 2024-12-05 to 2025-06-27, amendment 695/2024].\n\n5. **June 27, 2025 - December 22, 2025**: The requirement for partial decisions and statements to be made within one month was reintroduced [Ulkomaalaislaki 84 §, in force 2025-06-27 to 2025-12-22, amendment 582/2025].\n\n6. **December 22, 2025 - June 26, 2026**: The requirement for partial decisions and statements to be made within one month was again removed [Ulkomaalaislaki 84 §, in force 2025-12-22 to 2026-06-26, amendment 1410/2025].\n\n7. **June 26, 2026 - Present**: The calculation of processing time was clarified to start when the applicant provides biometric identifiers and fulfills the conditions under section 71. If the application is exceptionally complex, the Finnish Immigration Service must make a decision within three months. The processing time is paused if additional information is required or if waiting for another authority's report [Ulkomaalaislaki 84 §, in force 2026-06-26 to present, amendment 912/2026].\n\nThese changes reflect adjustments in the processing timelines and conditions under which these timelines can be extended.",
+   "checks": {
+    "cited": [
+     "84"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "84",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4783,
+    "out": 730
+   },
+   "est_cost": 0.0193
+  },
+  {
+   "id": "q19_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten käsittelyaikoja koskeva 84 § on muuttunut vuoden 2023 jälkeen?",
+   "answer": "Vuoden 2023 jälkeen Ulkomaalaislain 84 § on muuttunut useita kertoja. Tässä on yhteenveto muutoksista:\n\n1. **2023-02-16 alkaen**: Pykälän otsikko muuttui \"Toimivalta myöntää yrittäjän oleskelulupa\" -> \"Käsittelyajat\". Lisättiin määräajat hakemusten käsittelylle, kuten päätöksen tekeminen kahden kuukauden kuluessa hakemuksen vastaanottamisesta ja osapäätöksen tekeminen kuukauden kuluessa. [Ulkomaalaislaki 84 §, in force 2023-02-16 to 2023-03-23, amendment 216/2023]\n\n2. **2024-05-03 alkaen**: Poistettiin määräaika Euroopan unionin sinistä korttia koskevalle päätökselle. [Ulkomaalaislaki 84 §, in force 2024-05-03 to 2024-12-05, amendment 225/2024]\n\n3. **2024-12-05 alkaen**: Poistettiin osapäätöksen ja lausunnon määräajat. [Ulkomaalaislaki 84 §, in force 2024-12-05 to 2025-06-27, amendment 695/2024]\n\n4. **2025-06-27 alkaen**: Lisättiin takaisin osapäätöksen ja lausunnon määräajat. [Ulkomaalaislaki 84 §, in force 2025-06-27 to 2025-12-22, amendment 582/2025]\n\n5. **2025-12-22 alkaen**: Poistettiin jälleen osapäätöksen ja lausunnon määräajat. [Ulkomaalaislaki 84 §, in force 2025-12-22 to 2026-06-26, amendment 1410/2025]\n\n6. **2026-06-26 alkaen**: Muutettiin käsittelyajan laskemista ja lisättiin määräaika poikkeuksellisen monimutkaisten hakemusten käsittelylle. [Ulkomaalaislaki 84 §, in force 2026-06-26 to present, amendment 912/2026]\n\nNämä muutokset osoittavat, että käsittelyaikoja koskevat säännökset ovat olleet jatkuvan tarkastelun ja muutosten kohteena.",
+   "checks": {
+    "cited": [
+     "84"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 0.8571428571428571,
+    "missed_dates": [
+     "2023-03-23"
+    ]
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "84",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4797,
+    "out": 577
+   },
+   "est_cost": 0.0178
+  },
+  {
+   "id": "q20_en",
+   "lang": "en",
+   "type": "change",
+   "question": "Which amendments have changed the definitions in section 3 since the beginning of 2024?",
+   "answer": "Since the beginning of 2024, section 3 of the Aliens Act (Ulkomaalaislaki) has undergone several amendments affecting its definitions:\n\n1. **Amendment 225/2024 (in force 2024-05-03 to 2024-11-22):**\n   - The definition of \"EU:n sininen kortti\" (EU Blue Card) was updated to reflect changes in the directive governing high-skill employment for third-country nationals. The previous definition was removed and replaced with a new one that aligns with the updated directive [Ulkomaalaislaki 3 §, in force 2024-05-03 to 2024-11-22, amendment 225/2024].\n\n2. **Amendment 666/2024 (in force 2024-11-22 to 2024-12-05):**\n   - Minor textual adjustments were made to the definition of \"matkustuslupa\" (travel authorization) under the ETIAS regulation [Ulkomaalaislaki 3 §, in force 2024-11-22 to 2024-12-05, amendment 666/2024].\n\n3. **Amendment 695/2024 (in force 2024-12-05 to 2025-04-04):**\n   - The definition of \"perheenkokoaja\" (sponsor) was slightly adjusted, and the definitions related to the Schengen Agreement and border control authorities were clarified [Ulkomaalaislaki 3 §, in force 2024-12-05 to 2025-04-04, amendment 695/2024].\n\n4. **Amendment 147/2025 (in force 2025-04-04 to 2026-06-09):**\n   - The definition of \"EU:n sininen kortti\" was further refined, and a new definition for \"laiton oleskelu\" (illegal stay) was added [Ulkomaalaislaki 3 §, in force 2025-04-04 to 2026-06-09, amendment 147/2025].\n\n5. **Amendment 480/2026 (in force 2026-06-09 to present):**\n   - Several new definitions were introduced, including those related to asylum procedures and screening processes for third-country nationals at external borders [Ulkomaalaislaki 3 §, in force 2026-06-09 to present, amendment 480/2026].\n\nThese amendments reflect ongoing adjustments to align with EU regulations and address evolving immigration and border control needs.",
+   "checks": {
+    "cited": [
+     "3"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "3",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 21704,
+    "out": 575
+   },
+   "est_cost": 0.06
+  },
+  {
+   "id": "q20_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Mitä muutoksia 3 §:n määritelmiin on tehty vuoden 2024 alusta alkaen?",
+   "answer": "Vuoden 2024 alusta alkaen Ulkomaalaislain 3 §:n määritelmiin on tehty seuraavat muutokset:\n\n1. **EU:n sininen kortti**: Määritelmä on päivitetty vastaamaan uutta direktiiviä, joka kumoaa aiemman erityisosaajadirektiivin. Uusi määritelmä koskee korkeaa osaamistasoa vaativaa työtä varten myönnettävää oleskelulupaa [Ulkomaalaislaki 3 §, in force 2024-05-03 to 2024-11-22, amendment 225/2024].\n\n2. **Matkustuslupa (ETIAS)**: Määritelmä on päivitetty koskemaan viisumipakosta vapautetun kolmannen maan kansalaisen maahantuloa ja lyhytaikaista oleskelua [Ulkomaalaislaki 3 §, in force 2024-11-22 to 2024-12-05, amendment 666/2024].\n\n3. **Työntekijän oleskelulupa**: Määritelmä on muutettu siten, että työntekijän oleskeluluvan harkinnassa selvitetään työvoiman alueellinen saatavuus. Tämä muutos tulee voimaan 1.1.2025 [Ulkomaalaislaki 3 §, in force 2023-03-23 to 2024-05-03, amendment 389/2023].\n\n4. **Laiton oleskelu**: Määritelmä on lisätty koskemaan kolmannen maan kansalaisen maassa oleskelua, joka ei täytä maahantulon tai maassa oleskelun edellytyksiä [Ulkomaalaislaki 3 §, in force 2025-04-04 to 2026-06-09, amendment 147/2025].\n\n5. **Seulonta-asetus ja seulontamenettely**: Uusia määritelmiä on lisätty koskien seulontamenettelyä ja siihen liittyviä käsitteitä, kuten seulottava henkilö ja seulontapaikka [Ulkomaalaislaki 3 §, in force 2026-06-09 to present, amendment 480/2026].\n\nNämä muutokset heijastavat lainsäädännön kehitystä ja mukautumista uusiin EU-direktiiveihin ja kansainvälisiin sopimuksiin.",
+   "checks": {
+    "cited": [
+     "3"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 0.8,
+    "missed_dates": [
+     "2024-12-05"
+    ]
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "3",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 21720,
+    "out": 565
+   },
+   "est_cost": 0.06
+  },
+  {
+   "id": "q21_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How has section 40 (right of residence) changed since the beginning of 2024?",
+   "answer": "Since the beginning of 2024, section 40 of the Aliens Act (Ulkomaalaislaki) has undergone several changes:\n\n1. **Version in force 2024-07-05 to 2025-04-04**:\n   - Added provisions for the right of residence for members of forces under various international agreements, including NATO-related agreements and defense cooperation with the United States [Ulkomaalaislaki 40 §, in force 2024-07-05 to 2025-04-04, amendment 487/2024].\n\n2. **Version in force 2025-04-04 to 2025-05-23**:\n   - Revised the conditions under which a foreigner can legally reside in the country during the processing of a residence permit application.\n   - Added specific provisions for those seeking international protection, allowing them to stay until a decision is made, unless otherwise stated in section 201 [Ulkomaalaislaki 40 §, in force 2025-04-04 to 2025-05-23, amendment 147/2025].\n\n3. **Version in force 2025-05-23 to 2026-06-09**:\n   - Updated references for the conditions under which those seeking international protection can stay, changing from section 201 to section 200 a [Ulkomaalaislaki 40 §, in force 2025-05-23 to 2026-06-09, amendment 247/2025].\n\n4. **Version in force 2026-06-09 to 2026-06-26**:\n   - Further refined the legal text regarding the right of residence for those seeking international protection, referencing specific articles in procedural regulations [Ulkomaalaislaki 40 §, in force 2026-06-09 to 2026-06-26, amendment 480/2026].\n\n5. **Version in force 2026-06-26 to present**:\n   - Updated the legal text concerning defense cooperation with the United States and added provisions related to the Paris Protocol [Ulkomaalaislaki 40 §, in force 2026-06-26 to present, amendment 577/2026].\n\nThese changes reflect adjustments in international agreements and procedural regulations affecting the right of residence in Finland.",
+   "checks": {
+    "cited": [
+     "40"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "40",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4227,
+    "out": 508
+   },
+   "est_cost": 0.0156
+  },
+  {
+   "id": "q21_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten 40 § (oleskeluoikeus) on muuttunut vuoden 2024 alusta alkaen?",
+   "answer": "Vuoden 2024 alusta alkaen Ulkomaalaislain 40 §:ssä on tapahtunut seuraavia muutoksia:\n\n1. **Voimassa 2024-07-05 alkaen (muutos 487/2024):**\n   - Lisättiin uusi kohta 8, joka koskee Pohjois-Atlantin sopimuksen sopimuspuolten välillä tehtyjä sopimuksia ja niiden joukkojen asemaa.\n   - Lisättiin uusi kohta 9, joka koskee puolustusyhteistyötä Suomen ja Yhdysvaltojen hallitusten välillä tehtyjä sopimuksia ja niiden joukkojen jäseniä, siviilihenkilöstöä, huollettavia ja USA:n sopimustoimittajia [Ulkomaalaislaki 40 §, in force 2024-07-05 to 2025-04-04, amendment 487/2024].\n\n2. **Voimassa 2025-04-04 alkaen (muutos 147/2025):**\n   - Muutettiin ulkomaalaisen oikeutta oleskella maassa hakemuksen käsittelyn ajan. Lisättiin uusi momentti, joka koskee kansainvälistä suojelua hakevan oikeutta oleskella maassa [Ulkomaalaislaki 40 §, in force 2025-04-04 to 2025-05-23, amendment 147/2025].\n\n3. **Voimassa 2026-06-26 alkaen (muutos 577/2026):**\n   - Muutettiin kohtaa 9 koskien puolustusyhteistyötä Suomen ja Yhdysvaltojen hallitusten välillä tehtyjä sopimuksia. Lisättiin uusi kohta 10, joka koskee Pariisin pöytäkirjan täydentämistä koskevia sopimuksia [Ulkomaalaislaki 40 §, in force 2026-06-26 to present, amendment 577/2026].\n\nNämä muutokset ovat lisänneet uusia oleskeluoikeuden perusteita liittyen kansainvälisiin sopimuksiin ja puolustusyhteistyöhön.",
+   "checks": {
+    "cited": [
+     "40"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 0.6,
+    "missed_dates": [
+     "2025-05-23",
+     "2026-06-09"
+    ]
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "40",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4239,
+    "out": 494
+   },
+   "est_cost": 0.0155
+  },
+  {
+   "id": "q22_en",
+   "lang": "en",
+   "type": "change",
+   "question": "How has the right to work under a residence permit (section 81 a) changed in 2026?",
+   "answer": "In 2026, the right to work under a residence permit as outlined in section 81 a of the Aliens Act (Ulkomaalaislaki) underwent several changes:\n\n1. **Amendment 1410/2025 (in force 2025-12-22 to 2026-06-26):**\n   - The reference to the EU residence permit for long-term residents of third countries was updated from section 56 a to section 56 d [Ulkomaalaislaki 81 a §, in force 2025-12-22 to 2026-06-26, amendment 1410/2025].\n   - A new category was added for residence permits granted under family and spouse agreements between Finland and another state, which include a right to work [Ulkomaalaislaki 81 a §, in force 2025-12-22 to 2026-06-26, amendment 1410/2025].\n\n2. **Amendment 912/2026 (in force 2026-06-26 to present):**\n   - The provision for residence permits granted for purposes other than those mentioned in point 1 was expanded to include permits granted under section 45 §:n 1 momentin 3 kohdan. This includes the right to perform work specified in sections 73 and 74 §:n 1 momentin 4, 5, and 8–10 [Ulkomaalaislaki 81 a §, in force 2026-06-26 to present, amendment 912/2026].\n\nThese changes reflect adjustments in the categories of residence permits and the associated rights to work, including updates to legal references and the inclusion of new agreements affecting work rights.",
+   "checks": {
+    "cited": [
+     "81a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "81 a",
+      "history": true
+     }
+    }
+   ],
+   "tokens": {
+    "in": 7695,
+    "out": 646,
+    "retries": 1
+   },
+   "est_cost": 0.0257
+  },
+  {
+   "id": "q22_fi",
+   "lang": "fi",
+   "type": "change",
+   "question": "Miten työnteko-oikeutta oleskeluluvan nojalla koskeva 81 a § on muuttunut vuonna 2026?",
+   "answer": "Vuonna 2026 Ulkomaalaislain 81 a § on muuttunut seuraavasti:\n\n1. Kesäkuun 26. päivänä 2026 voimaan tulleessa muutoksessa (912/2026) poistettiin kohta, joka koski muulla kuin 1 kohdassa mainitulla perusteella myönnettyä oleskelulupaa työntekoa varten, jolloin työnteko-oikeus kattoi lisäksi oikeuden tehdä tiettyjä töitä. Tämä kohta korvattiin uudella, joka lisäsi oleskelulupaan oikeuden tehdä tiettyjä töitä myös, jos lupa on myönnetty 45 §:n 1 momentin 3 kohdan perusteella [Ulkomaalaislaki 81 a §, in force 2026-06-26 to present, amendment 912/2026].\n\n2. Aiemmin, joulukuun 22. päivänä 2025 voimaan tulleessa muutoksessa (1410/2025), muutettiin pysyvän oleskeluluvan ja pitkään oleskelleen kolmannen maan kansalaisen EU-oleskeluluvan viittauksia sekä lisättiin uusi kohta, joka koski oleskelulupaa, jonka työnteko-oikeudesta on sovittu Suomen ja toisen valtion välisessä perhe- ja puolisosopimuksessa [Ulkomaalaislaki 81 a §, in force 2025-12-22 to 2026-06-26, amendment 1410/2025].\n\nNämä muutokset osoittavat, että työnteko-oikeutta koskevia sääntöjä on tarkennettu ja laajennettu kattamaan uusia tilanteita ja sopimuksia.",
+   "checks": {
+    "cited": [
+     "81a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "81 a",
+      "history": true,
+      "lang": "fi"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4056,
+    "out": 397
+   },
+   "est_cost": 0.0141
+  },
+  {
+   "id": "q22_sv",
+   "lang": "sv",
+   "type": "change",
+   "question": "Hur har bestämmelsen om rätt att arbeta med stöd av uppehållstillstånd (81 a §) ändrats under 2026?",
+   "answer": "Under 2026 har bestämmelsen om rätt att arbeta med stöd av uppehållstillstånd (81 a §) i Ulkomaalaislaki genomgått följande ändringar:\n\n1. **Från och med 2026-06-26** [Ulkomaalaislaki 81 a §, in force 2026-06-26 to present, amendment 912/2026]:\n   - Texten som beskriver begränsad rätt att arbeta för utlänningar med uppehållstillstånd för arbete har ändrats. Tidigare inkluderade det rätten att arbeta i branscher med brist på arbetskraft fastställda med stöd av 72 c §. Den nya texten inkluderar även uppehållstillstånd på grundval av 45 § 1 mom.\n   - Det specificeras att uppehållstillståndet dessutom omfattar rätten att utföra arbete som avses i 73 § och 74 § 1 mom.\n\nDessa ändringar innebär en justering i vilka typer av uppehållstillstånd som ger rätt att arbeta i branscher med arbetskraftsbrist och vilka rättigheter som medföljer dessa tillstånd.",
+   "checks": {
+    "cited": [
+     "81a"
+    ],
+    "n_tool_calls": 1,
+    "citations_backed": 1.0,
+    "gold_cited": 1.0,
+    "change_recall": 1.0,
+    "missed_dates": []
+   },
+   "searches": [
+    {
+     "tool": "get_section",
+     "args": {
+      "section": "81 a",
+      "history": true,
+      "lang": "sv"
+     }
+    }
+   ],
+   "tokens": {
+    "in": 4154,
+    "out": 279
+   },
+   "est_cost": 0.0132
+  }
+ ]
+}

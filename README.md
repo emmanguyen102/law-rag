@@ -1,0 +1,166 @@
+# Law RAG: a chatbot for Finnish migration law that stays current
+
+A retrieval-augmented chatbot that answers questions about **Finland's Aliens Act (Ulkomaalaislaki 301/2004)**
+using only text retrieved from a vector database, cites the exact section and the dates it was in force, and
+is kept up to date by an automated update job. It also answers **"how has this changed?"** questions, because
+every amendment since 2015 is stored as a dated version.
+
+> **Status:** working prototype. Ingestion, indexing, chatbot and update job are implemented; the evaluation
+> and retrieval improvements below are next. Results will be added here once measured.
+
+## Purpose
+
+Language models make up legal details, and laws change often. This project tackles both problems:
+
+1. **No invented law:** answers are grounded in retrieved passages with citations. If the database has no
+   answer, the bot says so.
+2. **No stale law:** an update job polls the official source, and only changed sections are re-processed and
+   re-embedded.
+3. **Measured, not assumed:** retrieval techniques (hybrid search, reranking, query rewriting) are added one at
+   a time and compared against a naive baseline on a fixed question set.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Finlex open data API<br/>consolidated statutes] -->|fetch new versions only| B[Raw XML<br/>+ manifest with hashes]
+    B -->|parse| C[Sections with history<br/>valid_from / valid_to]
+    C -->|embed changed text only| D[(Chroma vector DB)]
+    D <-->|search_law tool<br/>date, language filters| E[LLM chatbot]
+    E --> F[Answer with citations]
+    G[Scheduled update job] -.->|runs steps A to D| A
+```
+
+- **Versioned sections.** Each section keeps one record per distinct text, with the dates it applied. Questions
+  like "what did the rule say in 2023?" filter by date; trend questions compare versions.
+- **Incremental updates.** Versions are tracked in a manifest. A poll with no changes costs one API request.
+  Chunks are keyed by content hash, so unchanged text is never re-embedded.
+- **Tool-using chatbot.** The model has two tools and may answer only from what they return:
+  `search_law` (semantic search with date, language and history filters) and `get_section` (exact lookup by
+  section number, with all dated versions). It can search several times and rewrite queries into Finnish or
+  Swedish legal terms.
+- **Multilingual retrieval.** Finnish and Swedish texts are embedded with `multilingual-e5-large`, so questions
+  in English, Finnish or Swedish can match either language.
+
+## Quickstart
+
+Requires Python 3.11+, [uv](https://docs.astral.sh/uv/), and an `OPENAI_API_KEY` for the chatbot.
+
+```bash
+uv sync
+uv run python -m euregrag.update          # fetch, parse, embed (first run downloads a ~2 GB model and takes a while)
+cp .env.example .env                      # then put your OPENAI_API_KEY in .env (git-ignored)
+uv run python -m euregrag.rag.chat        # interactive chat
+uv run python -m euregrag.rag.chat "Mitä muuttui perheenyhdistämisen edellytyksissä vuoden 2022 jälkeen?"
+```
+
+Keep it fresh by scheduling the same update command, for example daily with cron:
+`17 6 * * * cd /path/to/eu-reg-rag && uv run python -m euregrag.update`.
+
+## Project layout
+
+```
+src/euregrag/
+  ingest/        fetch and parse sources
+    finlex_fetch.py    incremental download of consolidated Finnish statute versions
+    finlex_parse.py    XML to dated section history
+    eu_fetch.py        GDPR and EU AI Act download (second corpus, used for benchmarking)
+    eu_parse.py        EU Official Journal XHTML to articles, recitals, annexes
+  rag/
+    store.py           Chroma index, incremental embedding, filtered search
+    rewrite.py         query rewriting (cached)
+    rerank.py          cross-encoder reranking
+    diff.py            version history as removed/added lines
+    chat.py            tool-using chatbot with grounding rules
+  update.py            the update job: fetch, parse, index, write status and change report
+  evaluate.py          evaluation harness: retrieval metrics and answer checks, pluggable retrievers
+eval/                  draft question sets with gold section IDs (eu_questions, fi_migration_questions)
+scripts/               validate_eval.py, show_unit.py (inspect a unit in all languages)
+data/                  generated, git-ignored; rebuilt by the commands above
+```
+
+## Roadmap
+
+1. [x] **Ingest.** Finnish Aliens Act: 74 consolidated versions (2015 to 2026) in Finnish and Swedish; EU corpus
+       (GDPR, AI Act) parsed into 1,734 citable units.
+2. [x] **Index.** 2,981 chunks of section history in Chroma with date and language metadata; incremental.
+       Smoke-tested: Finnish, Swedish and English queries find the right sections, and date and history
+       filters return the correct version. Retrieval quality is not yet measured (step 5).
+3. [~] **Chatbot.** Works end to end with an OpenAI model. Early finding: pure vector search fails on bare
+       section numbers ("17 c §"), so I added an exact `get_section` lookup. A manual check of one trend answer
+       found correct dates, amending statutes and the main changes, but one omitted change. Systematic
+       evaluation is step 5.
+4. [~] **Update job.** Fetch, parse, re-embed only changes, status file and change report. Tested end to end by
+       deleting the newest version locally: it was refetched and re-parsed with zero chunks re-embedded.
+       Not yet tested against a genuinely new amendment, and not yet scheduled.
+5. [~] **Evaluate the naive baseline.** 75 questions on the Aliens Act (25 base questions in EN, FI, SV: current
+       law, multi-section, point-in-time, "what changed" with expected change dates, unanswerable), plus a
+       63-question draft set for the EU corpus. EN and FI questions are hand-reviewed; SV is still draft.
+       The harness (`python -m euregrag.evaluate`) scores retrieval (hit@k, MRR, recall, nDCG) without an LLM,
+       and answers with deterministic checks (are citations backed by retrieved text, are gold sections cited,
+       are the expected amendments mentioned, does it refuse out-of-scope questions).
+       *Baseline retrieval, 45 reviewed questions (results move by about one question between runs because
+       the vector search is approximate):* gold section in top 5 for 84% (English 77%, Finnish 91%),
+       MRR 0.84. Weakest on "was this in force on date X" (50%). Questions written close to section titles
+       are easy, so treat these as optimistic.
+       *Answer-level, 51 reviewed EN/FI questions (one run, gpt-4o, about $0.9):* every cited section was backed
+       by retrieved text (45/45); the gold section was cited 86% of the time; the 6 out-of-scope questions were
+       all refused; "what changed" answers covered 85% of the expected amendments (weakest 40 to 60% on a
+       section with 5 changes). The checks are deterministic and miss correctness: one point-in-time answer
+       was fully cited yet wrong (it mistook border supervision for the new screening rules). Single run,
+       small sample and non-deterministic generation, so differences of a few points are noise. An LLM judge
+       validated against human labels is the next step.
+6. [~] **Improve retrieval, one technique at a time, measured against the baseline** (retrieval metrics, 45
+       reviewed questions):
+       - **BM25 hybrid search: no gain, not adopted.** Fusing keyword and dense results lowered MRR from 0.84
+         to 0.71 to 0.75 across a small grid of stemmer lengths and fusion weights (tuned on the same
+         questions, so even that is optimistic). It helped slightly on "what changed" questions (MRR 0.75 to
+         0.82) and hurt single-section ones. Likely reasons: every section shares the same domain vocabulary,
+         so keywords discriminate poorly; English questions share no words with Finnish text; and the
+         multilingual embedding model is already strong here. Exact section numbers are handled by the
+         `get_section` lookup instead. Code kept in `rag/store.py` (`--retriever hybrid`).
+       - **Query rewriting (gpt-4o-mini, cached, about $0.002 for all 45 questions): helps English, neutral
+         elsewhere.** Rewriting alone lowered MRR (0.84 to 0.78) because it degrades Finnish questions.
+         Searching with the original plus the rewrite was neutral overall, better on 5 and worse on 1 English
+         questions, and 2 better and 2 worse on Finnish. Rewriting only non-Finnish/Swedish questions gave
+         MRR 0.86 and hit@5 0.89 (vs 0.84 and 0.84), but I chose that rule after seeing the per-language
+         results, so it needs fresh questions to confirm. In the deployed chatbot the explicit step is
+         redundant: the model already writes Finnish queries, and the queries it actually issued retrieve a
+         gold section in the top 5 for 91% of questions (English 91%, Finnish 91%), closing the English gap
+         (caveat: exact `get_section` lookups inflate this for questions that name a section).
+       - **Reranking (local multilingual cross-encoder `bge-reranker-v2-m3`, no API cost): the best technique
+         so far.** Re-scoring the dense top 30 raised MRR 0.84 to 0.89 and hit@5 0.84 to 0.93 (English
+         hit@5 77% to 96%, Finnish unchanged); better on 7 questions and worse on 2 (both about entry bans).
+         Re-scoring only the top 10 kept most of the gain (MRR 0.87, hit@5 0.91). Cost is latency on a laptop
+         CPU: about +3.6 s per query for 30 candidates, +1.1 s for 10. Not yet measured end to end in the
+         chatbot, where the agent's own queries already retrieve well; opt in with `EUREGRAG_RERANK=1`.
+         Point-in-time questions about repealed text stay at 50%.
+       - [ ] Context compression.
+       - **Version-diff history for "what changed" questions (now the default; `EUREGRAG_VERSION_DIFF=0` turns
+         it off).** Instead of the full text of every version, the tool returns the first version plus the
+         sentences removed and added in each amendment. This alone halved input tokens (14.1k to 7.3k per
+         question, cost -43%) and raised amendment coverage from 0.87 to 0.92, but 2 of 11 answers dropped
+         the required citation format.
+       - **Citation enforcement (default on).** If an answer that used the search tools has no bracketed
+         citation, the model gets one reminder and rewrites from the passages it already has (no new search;
+         refusals pass through unchanged). With both changes, on the 11 change questions (temperature 0, one
+         run each): amendment coverage 0.93, citations backed 1.00, 7.6k input tokens per question, 1 retry.
+         Single runs on a small set, so the coverage gain is within noise; the cost reduction and restored
+         citations are the solid results. Finnish change questions still miss more intermediate amendments
+         than English ones (0.60 to 0.86 vs 1.00 on most).
+7. [ ] **Add Sweden** (Utlänningslagen 2005:716) for Finland vs Sweden comparison questions.
+8. [ ] **Ship it.** Demo UI with clickable citations and a "naive vs improved" view, CI evaluation gate,
+       deployment, short demo video.
+
+## Limitations
+
+- Source texts are Finlex *consolidated* versions, which are **not authoritative**; amendments appear with a
+  delay. This is an information tool, **not legal advice**.
+- One statute so far. Questions about other laws, or other countries, are refused by design.
+- One 2021 amendment's consolidated text carries a placeholder date (2100-01-01); versions are ordered by
+  amending-statute id and that section history is flagged as estimated.
+
+## Data and licences
+
+- Finnish legislation: [Finlex open data](https://finlex.fi/en/open-data), CC BY 4.0.
+- EU legislation: Publications Office of the EU, reused under the Commission's reuse policy (CC BY 4.0).
