@@ -58,6 +58,19 @@ uv run python -m euregrag.rag.chat "Mitä muuttui perheenyhdistämisen edellytyk
 Keep it fresh by scheduling the same update command, for example daily with cron:
 `17 6 * * * cd /path/to/eu-reg-rag && uv run python -m euregrag.update`.
 
+## Hosted demo (Streamlit Community Cloud)
+
+The free host has too little memory for the local 2 GB embedding model, so the hosted app uses OpenAI
+`text-embedding-3-large` (cut to 1024 dimensions) and a prebuilt index committed in `deploy/chroma` (80 MB).
+On the 45 reviewed questions this matched the local model: hit@5 0.91 vs 0.84, hit@10 0.96 vs 0.93, MRR 0.85 vs
+0.84 (`text-embedding-3-small` was clearly worse: MRR 0.69). The reranker is not available when hosted.
+
+- Main file: `deploy/streamlit_app.py`; dependencies: `deploy/requirements.txt`.
+- Secret: `OPENAI_API_KEY` in the app's Streamlit secrets (never in the repo).
+- Spending protection: 8 questions per session and 150 per day (`EUREGRAG_SESSION_LIMIT`, `EUREGRAG_DAILY_LIMIT`),
+  or visitors can paste their own key. Also set a monthly limit in the OpenAI dashboard.
+- Refresh the index after an update: `EUREGRAG_DB_PATH=deploy/chroma uv run python -m euregrag.rag.store` and copy `data/status.json` to `deploy/`.
+
 ## Tests and CI
 
 ```bash

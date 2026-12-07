@@ -5,12 +5,14 @@
 from __future__ import annotations
 
 import json
+import os
+from datetime import date
 from pathlib import Path
 
 import streamlit as st
 from openai import OpenAI
 
-from euregrag.rag import chat
+from euregrag.rag import chat, store
 from euregrag.ui.citations import extract_citations, source_passage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,11 +23,32 @@ EXAMPLES = [
     "Did the Aliens Act have screening rules at the external border on 1 January 2025?",
 ]
 
+# Spending protection for the hosted demo (the owner's key pays). Set a monthly limit in the OpenAI dashboard too.
+SESSION_LIMIT = int(os.environ.get("EUREGRAG_SESSION_LIMIT", 8))  # questions per browser session
+DAILY_LIMIT = int(os.environ.get("EUREGRAG_DAILY_LIMIT", 150))  # questions per day across all visitors
+
+
+@st.cache_resource
+def daily_counter() -> dict:
+    return {"day": date.today(), "n": 0}  # in memory: resets when the app restarts, so it is a soft cap
+
+
+def secret(name: str) -> str | None:
+    if name in os.environ:
+        return os.environ[name]
+    try:
+        return st.secrets.get(name)
+    except Exception:  # no secrets file locally
+        return None
+
+
 st.set_page_config(page_title="Finnish migration law Q&A", page_icon="⚖️", layout="wide")
 
 
 def freshness() -> str:
     path = ROOT / "data" / "status.json"
+    if not path.exists():
+        path = ROOT / "deploy" / "status.json"
     if not path.exists():
         return "Data status unknown (run the update job)."
     s = json.loads(path.read_text())
@@ -70,8 +93,11 @@ def main() -> None:
         st.subheader("Data")
         st.write(freshness())
         st.subheader("Options")
-        chat.RERANK = st.toggle("Rerank search results", value=chat.RERANK,
-                                help="A local cross-encoder re-orders results (about +1 s per search).")
+        if (ROOT / "data" / "chroma").exists():  # needs the local reranker model, so not offered on the hosted demo
+            chat.RERANK = st.toggle("Rerank search results", value=chat.RERANK,
+                                    help="A local cross-encoder re-orders results (about +1 s per search).")
+        own_key = st.text_input("Use your own OpenAI key (optional)", type="password",
+                                help="Removes the demo's question limit. Used only for your session, never stored.")
         st.subheader("Try")
         for q in EXAMPLES:
             if st.button(q, use_container_width=True):
@@ -92,11 +118,22 @@ def main() -> None:
     user = {"role": "user", "content": question}
     st.session_state.turns.append(user)
     show_turn(user, len(st.session_state.turns))
-    try:
-        client = OpenAI()
-    except Exception:
+    key = own_key or secret("OPENAI_API_KEY")
+    if not key:
         st.error("OPENAI_API_KEY is not set. Add it to .env (see .env.example) and restart the app.")
         return
+    if not own_key:
+        used, counter = st.session_state.get("asked", 0), daily_counter()
+        if counter["day"] != date.today():
+            counter.update(day=date.today(), n=0)
+        if used >= SESSION_LIMIT or counter["n"] >= DAILY_LIMIT:
+            st.warning("The demo's question limit is reached (it runs on the author's API budget). "
+                       "Paste your own OpenAI key in the sidebar to continue, or come back tomorrow.")
+            st.session_state.turns.pop()
+            return
+        st.session_state.asked, counter["n"] = used + 1, counter["n"] + 1
+    store.api_key.set(key)  # this session's key also pays for its query embeddings (not a process-wide setting)
+    client = OpenAI(api_key=key)
     trace: list[dict] = []
     st.session_state.api.append({"role": "user", "content": question})
     with st.chat_message("assistant"), st.spinner("Searching the law..."):

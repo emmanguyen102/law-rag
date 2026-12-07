@@ -128,7 +128,7 @@ def aggregate(rows: list[dict], key) -> dict:
             for g, v in sorted(groups.items())}
 
 
-def run_retrieval(name: str, include_draft: bool) -> dict:
+def run_retrieval(name: str, include_draft: bool, tag: str = "") -> dict:
     retriever = RETRIEVERS[name]
     rows = []
     for q in load_questions(include_draft):
@@ -142,7 +142,7 @@ def run_retrieval(name: str, include_draft: bool) -> dict:
               "by_type": aggregate(rows, lambda r: r["type"]),
               "per_question": rows}
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"retrieval_{name}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    (RESULTS / f"retrieval_{name}{tag}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
     return report
 
 
@@ -261,6 +261,7 @@ def main() -> None:
     r = sub.add_parser("retrieval")
     r.add_argument("--retriever", default="naive", choices=RETRIEVERS)
     r.add_argument("--include-draft", action="store_true")
+    r.add_argument("--tag", default="", help="suffix for the results file, e.g. _openai")
     a = sub.add_parser("answers")
     a.add_argument("--limit", type=int)
     a.add_argument("--lang")
@@ -271,7 +272,7 @@ def main() -> None:
     a.add_argument("--budget", type=float, default=0.25, help="stop when estimated spend (EUR/USD) reaches this")
     args = ap.parse_args()
     if args.cmd == "retrieval":
-        rep = run_retrieval(args.retriever, args.include_draft)
+        rep = run_retrieval(args.retriever, args.include_draft, args.tag)
         print(f"retriever={rep['retriever']}  questions={rep['n']}  draft included={rep['include_draft']}")
         print_table("overall", {"all": rep["overall"]})
         print_table("by question language", rep["by_lang"])

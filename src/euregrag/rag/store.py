@@ -10,38 +10,84 @@ from __future__ import annotations
 import json
 import os
 import re
+from contextvars import ContextVar
 from pathlib import Path
 
 import chromadb
-from fastembed import TextEmbedding
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[3]
-DB_PATH = ROOT / "data" / "chroma"
-MODEL = os.environ.get("EUREGRAG_EMBED_MODEL", "intfloat/multilingual-e5-large")
+load_dotenv(ROOT / ".env")  # OPENAI_API_KEY for the openai embedding backend
+
+
+def _default_db() -> Path:
+    """data/chroma when built locally, else the committed deploy/chroma snapshot (used by hosted demos)."""
+    local = ROOT / "data" / "chroma"
+    return local if local.exists() else ROOT / "deploy" / "chroma"
+
+
+DB_PATH = Path(os.environ["EUREGRAG_DB_PATH"]) if "EUREGRAG_DB_PATH" in os.environ else _default_db()
 OPEN_END = 99991231  # valid_to for the currently valid text
 MAX_CHARS = 1400  # keep chunks inside the model's 512-token window
 
-_embedder: TextEmbedding | None = None
+# Embedding backend. "local" runs multilingual-e5-large on the CPU (2.2 GB model, best quality so far).
+# "openai" calls the embeddings API instead, for hosts with little memory (e.g. Streamlit Community Cloud).
+# Each backend/model gets its own Chroma collection, since vectors from different models are not comparable.
+# Default: local when a locally built index exists, otherwise openai (hosted demo with the committed deploy/chroma).
+EMBEDDER = os.environ.get("EUREGRAG_EMBEDDER", "local" if (ROOT / "data" / "chroma").exists() else "openai")
+LOCAL_MODEL = os.environ.get("EUREGRAG_EMBED_MODEL", "intfloat/multilingual-e5-large")
+OPENAI_MODEL = os.environ.get("EUREGRAG_OPENAI_EMBED_MODEL", "text-embedding-3-large")
+OPENAI_DIMS = int(os.environ.get("EUREGRAG_OPENAI_EMBED_DIMS", 1024))  # 3-large cut to 1024 dims: 80 MB index
+OPENAI_PRICE_PER_TOKEN = float(os.environ.get("EUREGRAG_EMBED_PRICE", 0.13e-6))  # assumed USD per token (3-large)
+EMBED_USAGE = {"tokens": 0}  # tokens sent to the embeddings API in this process
+
+_embedder = None
+# Per-session API key for the embeddings call (the hosted app's visitors may bring their own); None = environment.
+api_key: ContextVar[str | None] = ContextVar("euregrag_api_key", default=None)
 
 
-def embedder() -> TextEmbedding:
+def embedder():
     global _embedder
     if _embedder is None:
-        _embedder = TextEmbedding(MODEL, cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"))
+        from fastembed import TextEmbedding  # imported lazily: heavy, and not needed with the openai backend
+
+        _embedder = TextEmbedding(LOCAL_MODEL, cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"))
     return _embedder
 
 
+def _openai_embed(texts: list[str]) -> list[list[float]]:
+    from openai import OpenAI
+
+    client, out = OpenAI(api_key=api_key.get()), []
+    for i in range(0, len(texts), 100):
+        extra = {"dimensions": OPENAI_DIMS} if OPENAI_DIMS else {}
+        resp = client.embeddings.create(model=OPENAI_MODEL, input=texts[i:i + 100], **extra)
+        EMBED_USAGE["tokens"] += resp.usage.total_tokens
+        out += [d.embedding for d in resp.data]
+    return out
+
+
 def embed_passages(texts: list[str]) -> list[list[float]]:
+    if EMBEDDER == "openai":
+        return _openai_embed(texts)
     return [v.tolist() for v in embedder().embed([f"passage: {t}" for t in texts], batch_size=16)]
 
 
 def embed_query(text: str) -> list[float]:
+    if EMBEDDER == "openai":
+        return _openai_embed([text])[0]
     return next(iter(embedder().embed([f"query: {text}"]))).tolist()
+
+
+def collection_name() -> str:
+    if EMBEDDER == "local":
+        return "laws"
+    return f"laws_{OPENAI_MODEL}" + (f"_{OPENAI_DIMS}" if OPENAI_DIMS else "")
 
 
 def collection():
     client = chromadb.PersistentClient(path=str(DB_PATH))
-    return client.get_or_create_collection("laws", metadata={"hnsw:space": "cosine"})
+    return client.get_or_create_collection(collection_name(), metadata={"hnsw:space": "cosine"})
 
 
 def _ymd(s: str | None) -> int:
@@ -104,6 +150,9 @@ def sync_index(batch: int = 64) -> dict:
         col.delete(ids=stale)
     stats = {"total": len(want), "embedded_new": len(new), "metadata_updated": len(changed),
              "removed_stale": len(stale), "unchanged": len(want) - len(new) - len(changed)}
+    if EMBED_USAGE["tokens"]:
+        stats["embed_tokens"] = EMBED_USAGE["tokens"]
+        stats["embed_cost_usd_est"] = round(EMBED_USAGE["tokens"] * OPENAI_PRICE_PER_TOKEN, 4)
     print(stats)
     return stats
 

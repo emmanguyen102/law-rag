@@ -1,0 +1,5 @@
+# Hosted demo: no local models (embeddings via the OpenAI API), so no fastembed / onnxruntime.
+chromadb>=1.5.9
+openai>=3.65.0
+python-dotenv>=1.2.4
+streamlit>=1.68.0

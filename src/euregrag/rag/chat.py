@@ -67,6 +67,8 @@ TOOLS.append({"type": "function", "function": {
 
 def system_prompt() -> str:
     status = ROOT / "data" / "status.json"
+    if not status.exists():
+        status = ROOT / "deploy" / "status.json"
     fresh = json.loads(status.read_text()) if status.exists() else {}
     return f"""You answer questions about migration law using ONLY passages returned by the search_law tool.
 

@@ -1,0 +1,17 @@
+{
+ "checked_at": "2026-12-07T08:24:11+00:00",
+ "source": "Finlex open data (consolidated, non-authoritative)",
+ "statute": "aliens_act",
+ "versions_total": 74,
+ "latest_version": "20260912",
+ "latest_version_date": "2026-06-26",
+ "new_versions_last_run": [
+  "20260912"
+ ],
+ "index": {
+  "total": 2981,
+  "embedded_new": 0,
+  "metadata_updated": 0,
+  "unchanged": 2981
+ }
+}
