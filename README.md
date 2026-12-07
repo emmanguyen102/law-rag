@@ -12,8 +12,34 @@ every amendment since 2015 is stored as a dated version.
 *18 seconds: an English question about deportation grounds, a cited answer, and a click on a citation to open the
 statute text behind it. [MP4 version](docs/demo/demo.mp4).*
 
-> **Status:** working prototype. Ingestion, indexing, chatbot and update job are implemented; the evaluation
-> and retrieval improvements below are next. Results will be added here once measured.
+> **Status:** working and deployed. Ingestion, indexing, the tool-using chatbot, the daily update job, CI with a
+> retrieval quality gate and a hosted demo are done. Still open: a genuinely new amendment has not yet passed
+> through the update job, the Swedish questions are unreviewed, and Sweden's law is not added. Details in the
+> [roadmap](#roadmap).
+
+**Scope:** one statute, the Finnish Aliens Act, in Finnish and Swedish, queried in English, Finnish or Swedish.
+The GDPR and EU AI Act are indexed only as a second corpus for benchmarking retrieval techniques.
+
+## Results at a glance
+
+All numbers are measured on my own hand-reviewed question sets (45 questions for retrieval, 51 EN/FI questions for
+answers). Questions are written close to section titles, so treat them as optimistic. Single runs of a
+non-deterministic model; differences of a few points are noise. Method and caveats are in the [roadmap](#roadmap).
+
+| What | Result |
+|---|---|
+| Retrieval, naive baseline (local multilingual-e5-large) | gold section in top 5 for **84%**, MRR 0.84 |
+| Retrieval, with cross-encoder reranking (top 30) | top 5 **93%**, MRR **0.89** (best technique; about +3.6 s per query on a laptop CPU) |
+| Retrieval, hosted config (OpenAI `text-embedding-3-large`) | top 5 91%, MRR 0.85, matching the local model |
+| Hybrid BM25 search | **no gain, not adopted** (MRR fell from 0.84 to 0.71 to 0.75) |
+| Answers: citations backed by retrieved text | **45 / 45** |
+| Answers: gold section cited | 86% |
+| Answers: out-of-scope questions refused | 6 / 6 |
+| "What changed" questions: amendments covered | 0.87 baseline, **0.93** with version diffs and citation enforcement |
+| Cost per "what changed" question | input tokens **14.1k to 7.6k**, about 43% cheaper with version diffs |
+
+Known weak spots: "was this in force on date X" questions about repealed text (50% hit@5), and Finnish "what
+changed" questions on sections with many amendments.
 
 ## Purpose
 
