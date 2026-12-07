@@ -31,7 +31,7 @@ def run(name: str = "aliens_act") -> dict:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     index_stats = None
-    if new_versions or not (ROOT / "data" / "chroma").exists():
+    if new_versions or not store.DB_PATH.exists():
         finlex_parse.build(name)
         index_stats = store.sync_index()
 
