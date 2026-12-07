@@ -209,6 +209,28 @@ data/                  generated, git-ignored; rebuilt by the commands above
        a stored passage (this checks the cited text exists, not that the claim is right). CI with a retrieval quality gate
        is set up. Hosted-demo setup (OpenAI embeddings, prebuilt index, spend limits) is committed, see above; deployed on Streamlit Community Cloud and checked with a live question. Still to do: side-by-side "naive vs improved" view, short demo video.
 
+## Scaling beyond one statute
+
+This project indexes about 3,000 chunks of one statute. For 10,000+ documents in mixed formats, the same pipeline
+would grow like this (a design sketch, not implemented here):
+
+1. **Ingest:** one parser per format (PDF, HTML, DOCX, XML) that outputs the same record: text plus metadata
+   (source, type, date, topic). OCR only for scanned files.
+2. **Dedupe and hash:** skip anything already seen or unchanged.
+3. **Chunk:** split by headings and sections, and repeat the title in each chunk.
+4. **Tag:** attach the metadata to every chunk.
+5. **Embed everything once:** cache by content hash, re-embed only changes. (Embedding is a one-off cost; the
+   saving at query time comes from filtering, not from embedding less.)
+6. **Store:** vectors and tags in a database built for scale (pgvector, Qdrant).
+7. **Route at question time:** a rule or small model picks the filters (jurisdiction, document type, date).
+8. **Filter, then search:** drop non-matching chunks first, then run the vector search on the rest for the top
+   50 to 100. This is the main speed and noise saver, and it is already done here for date and language.
+9. **Rerank:** re-order those candidates and keep the top 5 to 10. Measured here as the best single technique.
+10. **Answer:** the LLM sees only those passages and must cite them. A small model for routing and rewriting and a
+    large one only for the final answer keeps cost down.
+11. **Update:** a scheduled job re-ingests only what changed (already built here).
+12. **Evaluate:** a fixed question set per source in CI, checking retrieval and citations (already built here).
+
 ## Limitations
 
 - Source texts are Finlex *consolidated* versions, which are **not authoritative**; amendments appear with a
