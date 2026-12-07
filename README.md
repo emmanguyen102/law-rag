@@ -50,7 +50,8 @@ Requires Python 3.11+, [uv](https://docs.astral.sh/uv/), and an `OPENAI_API_KEY`
 uv sync
 uv run python -m euregrag.update          # fetch, parse, embed (first run downloads a ~2 GB model and takes a while)
 cp .env.example .env                      # then put your OPENAI_API_KEY in .env (git-ignored)
-uv run python -m euregrag.rag.chat        # interactive chat
+uv run streamlit run src/euregrag/app.py # web demo: cited answers, click a citation to see the statute text
+uv run python -m euregrag.rag.chat        # or chat in the terminal
 uv run python -m euregrag.rag.chat "Mitä muuttui perheenyhdistämisen edellytyksissä vuoden 2022 jälkeen?"
 ```
 
@@ -72,8 +73,11 @@ src/euregrag/
     rerank.py          cross-encoder reranking
     diff.py            version history as removed/added lines
     chat.py            tool-using chatbot with grounding rules
+  app.py               Streamlit demo UI
+  ui/citations.py      turns citations in an answer into the statute text behind them
   update.py            the update job: fetch, parse, index, write status and change report
   evaluate.py          evaluation harness: retrieval metrics and answer checks, pluggable retrievers
+tests/                pytest: citation parsing and a headless run of the app with the model mocked
 eval/                  draft question sets with gold section IDs (eu_questions, fi_migration_questions)
 scripts/               validate_eval.py, show_unit.py (inspect a unit in all languages)
 data/                  generated, git-ignored; rebuilt by the commands above
@@ -149,8 +153,11 @@ data/                  generated, git-ignored; rebuilt by the commands above
          citations are the solid results. Finnish change questions still miss more intermediate amendments
          than English ones (0.60 to 0.86 vs 1.00 on most).
 7. [ ] **Add Sweden** (Utlänningslagen 2005:716) for Finland vs Sweden comparison questions.
-8. [ ] **Ship it.** Demo UI with clickable citations and a "naive vs improved" view, CI evaluation gate,
-       deployment, short demo video.
+8. [~] **Ship it.** Demo UI done (Streamlit): ask in English, Finnish or Swedish; every citation in the answer
+       opens the statute text in force on that date; a "what I searched" panel; data freshness in the sidebar;
+       citations that match no stored section are flagged. Of 56 real answers, all 136 citations resolved to
+       a stored passage (this checks the cited text exists, not that the claim is right). Still to do:
+       side-by-side "naive vs improved" view, CI evaluation gate, deployment, short demo video.
 
 ## Limitations
 
