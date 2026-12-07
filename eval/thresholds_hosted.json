@@ -1,0 +1,7 @@
+{
+  "_note": "Floors for the hosted configuration (OpenAI text-embedding-3-large at 1024 dims, deploy/chroma, no reranker) on the 45 reviewed non-refusal questions. Measured: hit@5 0.911, MRR 0.846; floors about 0.05 below because approximate search moves results by about one question between runs.",
+  "min_questions": 40,
+  "retrievers": {
+    "naive": {"hit@5": 0.85, "mrr": 0.79}
+  }
+}

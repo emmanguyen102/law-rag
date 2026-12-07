@@ -1,7 +1,8 @@
 """Quality gate: fail (exit 1) if retrieval quality drops below the floors in eval/thresholds.json.
 
     uv run python scripts/eval_gate.py [thresholds.json]
-Uses retrieval metrics only, so it needs no API key and costs nothing.
+Uses retrieval metrics only (no chat model). With the local embedder it is free; with EUREGRAG_EMBEDDER=openai
+it embeds each question (about 45 short queries, well under a cent) and needs OPENAI_API_KEY.
 """
 import json
 import sys

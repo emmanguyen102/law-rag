@@ -52,3 +52,23 @@ jobs:
       - run: uv run python scripts/validate_eval.py
       - name: Retrieval quality gate
         run: uv run python scripts/eval_gate.py
+
+  # The hosted demo's configuration: OpenAI embeddings over the committed deploy/chroma index. Costs well under a
+  # cent per run. Skipped for fork pull requests, which cannot read the secret.
+  hosted-eval-gate:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EUREGRAG_EMBEDDER: openai
+      EUREGRAG_DB_PATH: ${{ github.workspace }}/deploy/chroma
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Hosted retrieval quality gate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: uv run python scripts/eval_gate.py eval/thresholds_hosted.json

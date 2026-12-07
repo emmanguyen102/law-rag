@@ -85,10 +85,13 @@ On the 45 reviewed questions this matched the local model: hit@5 0.91 vs 0.84, h
 uv run pytest                          # citation parsing; headless UI run with the model mocked
 uv run python scripts/validate_eval.py # gold ids exist, change dates are real, languages agree
 uv run python scripts/eval_gate.py     # fails if retrieval quality drops below eval/thresholds.json
+# hosted configuration (OpenAI embeddings, deploy/chroma); needs OPENAI_API_KEY, costs under a cent:
+EUREGRAG_EMBEDDER=openai EUREGRAG_DB_PATH=deploy/chroma uv run python scripts/eval_gate.py eval/thresholds_hosted.json
 ```
 
 GitHub Actions runs lint, the tests, the question-set validation and the **retrieval quality gate** on every push
-and pull request. The gate uses retrieval metrics only, so it needs no API key and costs nothing. Floors sit
+and pull request. The gate uses retrieval metrics only. The local-model gate needs no key; a second job gates the hosted
+configuration (OpenAI embeddings over `deploy/chroma`) and so needs the `OPENAI_API_KEY` repo secret (under a cent per run). Floors sit
 about 0.05 below the measured baseline, because approximate search moves results by about one question
 (0.022) between runs. Tests that need the index are skipped when the data is absent; in CI the data comes from a
 release snapshot (`scripts/make_snapshot.sh`) instead of a 25-minute rebuild.
