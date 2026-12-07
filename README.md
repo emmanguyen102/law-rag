@@ -231,6 +231,31 @@ would grow like this (a design sketch, not implemented here):
 11. **Update:** a scheduled job re-ingests only what changed (already built here).
 12. **Evaluate:** a fixed question set per source in CI, checking retrieval and citations (already built here).
 
+## Towards a more agentic RAG
+
+The chatbot is already partly agentic: the model chooses which tool to call (`search_law`, `get_section`),
+searches again when results are thin, and stops after at most 6 steps. What it does not do yet is plan, check
+itself, or act. Possible next steps (a design sketch, not implemented; each would need measuring on the eval set
+first, as every technique above was):
+
+- **Planner:** split a complex question into sub-questions, run each, then combine the results.
+- **Self-check loop:** verify every citation against the retrieved text before answering, and search again or
+  decline if one is unsupported. Today the app only flags unmatched citations after the fact.
+- **Routing:** pick the source per question (law text, amendment history, case law, web fallback); a small model
+  routes and a large one answers.
+- **Query repair:** if the top results look weak, rewrite the query and retry instead of answering from poor
+  passages.
+- **Memory:** remember the user's situation (for example permit type) across turns.
+- **Action tools:** compute deadlines, build a document checklist, or compare two versions on its own.
+- **Event-driven agents:** when the update job finds a new amendment, also notify and re-run the evaluation.
+- **Guardrails:** step limits, a cost cap per question, and human approval before any action with side effects.
+
+**Where it would pay off:** multi-hop questions (a rule plus its exceptions), time-based questions ("what applied
+on date X", "what changed since Y"), cross-source comparison (Finland vs Sweden, law vs guidance), compliance
+checklists, case triage, and monitoring which documents a new amendment affects. **Where it would not:** simple
+lookups ("what does section 121 say?") are cheaper and faster with plain RAG, since every extra agent step adds
+latency and cost.
+
 ## Limitations
 
 - Source texts are Finlex *consolidated* versions, which are **not authoritative**; amendments appear with a
