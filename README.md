@@ -215,6 +215,11 @@ data/                  generated, git-ignored; rebuilt by the commands above
 - One 2021 amendment's consolidated text carries a placeholder date (2100-01-01); versions are ordered by
   amending-statute id and that section history is flagged as estimated.
 
+## Licence
+
+Copyright (c) 2026 emmanguyen102. **All rights reserved:** the repository is public to be viewed, not reused, and
+may not be used to train or build AI systems. See [LICENSE](LICENSE). Third-party data below keeps its own licence.
+
 ## Data and licences
 
 - Finnish legislation: [Finlex open data](https://finlex.fi/en/open-data), CC BY 4.0.
