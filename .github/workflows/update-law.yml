@@ -61,7 +61,7 @@ jobs:
           git config user.name "law-update-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add deploy
+          git add deploy docs
           git commit -m "Update law data: $(python3 -c "import json; print(', '.join(json.load(open('data/status.json'))['new_versions_last_run']))")"
           git push -u origin "$branch"
           { echo "Automated update from Finlex. Merging redeploys the hosted demo."; echo;

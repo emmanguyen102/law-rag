@@ -20,6 +20,9 @@ from .rag import store
 ROOT = Path(__file__).resolve().parents[2]
 STATUS = ROOT / "data" / "status.json"
 REPORTS = ROOT / "data" / "reports"
+LOG = ROOT / "docs" / "law_updates.md"  # committed history of what each update changed, newest first
+LOG_HEAD = ("# Law update log\n\nOne entry per run that found a new amendment, newest first. Written by "
+            "`euregrag.update`; the scheduled workflow commits it in its pull request.\n\n")
 
 
 def run(name: str = "aliens_act") -> dict:
@@ -57,7 +60,12 @@ def run(name: str = "aliens_act") -> dict:
                           for r in started[:50]]
                 lines.append("")
         lines.append("Gold labels for any evaluation question citing these sections need review.")
-        (REPORTS / f"{now[:10]}_{name}.md").write_text("\n".join(lines))
+        report = "\n".join(lines)
+        (REPORTS / f"{now[:10]}_{name}.md").write_text(report)
+        entry = "\n".join(["## " + now[:10] + f" (`{name}`)", *report.split("\n")[2:]]) + "\n\n"
+        old = LOG.read_text().removeprefix(LOG_HEAD) if LOG.exists() else ""
+        LOG.parent.mkdir(exist_ok=True)
+        LOG.write_text(LOG_HEAD + entry + old)
     print(json.dumps(status, indent=1))
     return status
 

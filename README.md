@@ -58,6 +58,14 @@ uv run python -m euregrag.rag.chat "Mitä muuttui perheenyhdistämisen edellytyk
 Keep it fresh by scheduling the same update command, for example daily with cron:
 `17 6 * * * cd /path/to/eu-reg-rag && uv run python -m euregrag.update`.
 
+### Automatic updates (GitHub Actions)
+
+`.github/workflows/update-law.yml` runs daily. It polls Finlex (one request when nothing changed), and for a new
+amendment re-parses, embeds only the changed chunks into `deploy/chroma`, and opens a pull request containing the
+refreshed index and the change report. A human reviews and merges, which redeploys the hosted demo. Each real
+update is also recorded in [`docs/law_updates.md`](docs/law_updates.md). Needs the repo secret `OPENAI_API_KEY`
+and "Allow GitHub Actions to create pull requests" enabled. Not yet exercised with a real new amendment.
+
 ## Hosted demo (Streamlit Community Cloud)
 
 The free host has too little memory for the local 2 GB embedding model, so the hosted app uses OpenAI
@@ -102,9 +110,12 @@ src/euregrag/
     chat.py            tool-using chatbot with grounding rules
   app.py               Streamlit demo UI
   ui/citations.py      turns citations in an answer into the statute text behind them
-  update.py            the update job: fetch, parse, index, write status and change report
+  update.py            the update job: fetch, parse, index, write status, change report and docs/law_updates.md
   evaluate.py          evaluation harness: retrieval metrics and answer checks, pluggable retrievers
 tests/                pytest: citation parsing and a headless run of the app with the model mocked
+.github/workflows/     ci.yml (lint, tests, quality gate), update-law.yml (daily law update PR)
+deploy/                hosted demo: entry point, requirements, prebuilt index (chroma), status.json
+docs/law_updates.md    log of every law update the job has applied
 eval/                  draft question sets with gold section IDs (eu_questions, fi_migration_questions)
 scripts/               validate_eval.py, show_unit.py (inspect a unit in all languages)
 data/                  generated, git-ignored; rebuilt by the commands above
@@ -123,7 +134,8 @@ data/                  generated, git-ignored; rebuilt by the commands above
        evaluation is step 5.
 4. [~] **Update job.** Fetch, parse, re-embed only changes, status file and change report. Tested end to end by
        deleting the newest version locally: it was refetched and re-parsed with zero chunks re-embedded.
-       Not yet tested against a genuinely new amendment, and not yet scheduled.
+       Scheduled daily as a GitHub Action that opens a pull request (see above); the no-change path is tested,
+       a genuinely new amendment has not been seen yet.
 5. [~] **Evaluate the naive baseline.** 75 questions on the Aliens Act (25 base questions in EN, FI, SV: current
        law, multi-section, point-in-time, "what changed" with expected change dates, unanswerable), plus a
        63-question draft set for the EU corpus. EN and FI questions are hand-reviewed; SV is still draft.
@@ -184,7 +196,7 @@ data/                  generated, git-ignored; rebuilt by the commands above
        opens the statute text in force on that date; a "what I searched" panel; data freshness in the sidebar;
        citations that match no stored section are flagged. Of 56 real answers, all 136 citations resolved to
        a stored passage (this checks the cited text exists, not that the claim is right). CI with a retrieval quality gate
-       is set up. Still to do: side-by-side "naive vs improved" view, deployment, short demo video.
+       is set up. Hosted-demo setup (OpenAI embeddings, prebuilt index, spend limits) is committed, see above; not yet deployed. Still to do: side-by-side "naive vs improved" view, short demo video.
 
 ## Limitations
 
