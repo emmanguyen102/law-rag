@@ -1,3 +1,5 @@
+import pytest
+
 from euregrag.ui.citations import extract_citations, source_passage
 
 ANSWER = ("A [Ulkomaalaislaki 17 c §, in force 2022-12-20 to 2023-02-16, amendment 1088/2022] repeated "
@@ -14,11 +16,13 @@ def test_extract_empty():
     assert extract_citations("No citations here.") == []
 
 
+@pytest.mark.needs_data
 def test_source_passage_resolves_the_version_in_force():
     p = source_passage("17 c §", "2022-12-20")
     assert p and p["amendment"] == "20221088" and p["until"] == "2023-02-16" and "viisumi" in p["body"].lower()
 
 
+@pytest.mark.needs_data
 def test_unknown_section_returns_none():
     assert source_passage("999 §", "2020-01-01") is None
 

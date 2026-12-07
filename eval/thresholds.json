@@ -1,0 +1,8 @@
+{
+  "_note": "Floors for the retrieval gate on the 45 reviewed non-refusal questions. Set about 0.05 below the measured baseline because approximate search moves results by about one question (0.022) between runs. Raise them when the system improves.",
+  "min_questions": 40,
+  "retrievers": {
+    "naive":    {"hit@5": 0.78, "mrr": 0.78},
+    "rerank10": {"hit@5": 0.85, "mrr": 0.82}
+  }
+}

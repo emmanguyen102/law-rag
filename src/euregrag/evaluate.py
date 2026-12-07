@@ -168,12 +168,12 @@ def _norm(num: str, letter: str | None) -> str:
 def cited_sections(answer: str) -> set[str]:
     out: set[str] = set()
     for block in CITATION.findall(answer):
-        out |= {_norm(n, l) for n, l in SECTION.findall(block)}
+        out |= {_norm(n, letter) for n, letter in SECTION.findall(block)}
     return out
 
 
 def retrieved_sections(trace: list[dict]) -> set[str]:
-    return {_norm(n, l) for t in trace for n, l in HEADER.findall(t["result"])}
+    return {_norm(n, letter) for t in trace for n, letter in HEADER.findall(t["result"])}
 
 
 def gold_sections(q: dict) -> set[str]:

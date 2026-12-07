@@ -2,6 +2,7 @@
 and every citation becomes a source panel (including a warning for a citation not in the database)."""
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
 
 from euregrag.rag import chat
@@ -25,6 +26,7 @@ def test_app_renders_without_error(monkeypatch):
     assert "Finnish migration law Q&A" in at.title[0].value
 
 
+@pytest.mark.needs_data
 def test_question_shows_answer_and_sources(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.setattr(chat, "ask", fake_ask)
@@ -33,6 +35,6 @@ def test_question_shows_answer_and_sources(monkeypatch):
     assert not at.exception
     assert any("Deportation grounds" in m.value for m in at.markdown)
     labels = [e.label for e in at.expander]
-    assert any(l.startswith("149 §") and "not found" not in l for l in labels)
-    assert any(l.startswith("999 §") and "not found in database" in l for l in labels)
-    assert any(l.startswith("What I searched") for l in labels)
+    assert any(x.startswith("149 §") and "not found" not in x for x in labels)
+    assert any(x.startswith("999 §") and "not found in database" in x for x in labels)
+    assert any(x.startswith("What I searched") for x in labels)

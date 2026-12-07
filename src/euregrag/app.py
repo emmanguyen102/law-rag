@@ -38,7 +38,7 @@ def show_sources(answer: str, key: str) -> None:
     if not cites:
         return
     st.markdown("**Sources** (statute text from the database, Finnish)")
-    for i, c in enumerate(cites[:8]):
+    for c in cites[:8]:
         p = source_passage(c["section"], c["since"])
         label = f"{c['section']}, in force from {c['since']}" if c["since"] else f"{c['section']}, current text"
         with st.expander(label if p else f"{label} (not found in database)"):

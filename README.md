@@ -58,6 +58,20 @@ uv run python -m euregrag.rag.chat "Mitä muuttui perheenyhdistämisen edellytyk
 Keep it fresh by scheduling the same update command, for example daily with cron:
 `17 6 * * * cd /path/to/eu-reg-rag && uv run python -m euregrag.update`.
 
+## Tests and CI
+
+```bash
+uv run pytest                          # citation parsing; headless UI run with the model mocked
+uv run python scripts/validate_eval.py # gold ids exist, change dates are real, languages agree
+uv run python scripts/eval_gate.py     # fails if retrieval quality drops below eval/thresholds.json
+```
+
+GitHub Actions runs lint, the tests, the question-set validation and the **retrieval quality gate** on every push
+and pull request. The gate uses retrieval metrics only, so it needs no API key and costs nothing. Floors sit
+about 0.05 below the measured baseline, because approximate search moves results by about one question
+(0.022) between runs. Tests that need the index are skipped when the data is absent; in CI the data comes from a
+release snapshot (`scripts/make_snapshot.sh`) instead of a 25-minute rebuild.
+
 ## Project layout
 
 ```
@@ -156,8 +170,8 @@ data/                  generated, git-ignored; rebuilt by the commands above
 8. [~] **Ship it.** Demo UI done (Streamlit): ask in English, Finnish or Swedish; every citation in the answer
        opens the statute text in force on that date; a "what I searched" panel; data freshness in the sidebar;
        citations that match no stored section are flagged. Of 56 real answers, all 136 citations resolved to
-       a stored passage (this checks the cited text exists, not that the claim is right). Still to do:
-       side-by-side "naive vs improved" view, CI evaluation gate, deployment, short demo video.
+       a stored passage (this checks the cited text exists, not that the claim is right). CI with a retrieval quality gate
+       is set up. Still to do: side-by-side "naive vs improved" view, deployment, short demo video.
 
 ## Limitations
 

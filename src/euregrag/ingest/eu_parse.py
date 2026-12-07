@@ -7,10 +7,9 @@ from __future__ import annotations
 
 import json
 import re
+import warnings
 from dataclasses import asdict, dataclass
 from pathlib import Path
-
-import warnings
 
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 

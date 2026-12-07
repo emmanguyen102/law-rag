@@ -27,7 +27,7 @@ _embedder: TextEmbedding | None = None
 def embedder() -> TextEmbedding:
     global _embedder
     if _embedder is None:
-        _embedder = TextEmbedding(MODEL)
+        _embedder = TextEmbedding(MODEL, cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"))
     return _embedder
 
 
@@ -55,9 +55,11 @@ def chunk(rec: dict) -> list[str]:
     for line in rec["text"].split("\n"):
         while len(line) > MAX_CHARS:  # very long moment: split on sentence ends
             cut = max(line.rfind(". ", 0, MAX_CHARS), MAX_CHARS // 2)
-            chunks.append(line[: cut + 1]); line = line[cut + 1:].lstrip()
+            chunks.append(line[: cut + 1])
+            line = line[cut + 1:].lstrip()
         if cur and len(cur) + len(line) > MAX_CHARS:
-            chunks.append(cur); cur = ""
+            chunks.append(cur)
+            cur = ""
         cur = f"{cur}\n{line}" if cur else line
     if cur:
         chunks.append(cur)
@@ -87,7 +89,7 @@ def sync_index(batch: int = 64) -> dict:
     col = collection()
     want = {i: (t, m) for i, t, m in desired(load_records())}
     have = col.get(include=["metadatas"])
-    have_meta = dict(zip(have["ids"], have["metadatas"]))
+    have_meta = dict(zip(have["ids"], have["metadatas"], strict=True))
     new = [i for i in want if i not in have_meta]
     changed = [i for i in want if i in have_meta and have_meta[i] != want[i][1]]
     for i in range(0, len(new), batch):
@@ -123,7 +125,7 @@ def search(query: str, k: int = 8, country: str | None = None, lang: str | None 
     where = {"$and": conds} if len(conds) > 1 else (conds[0] if conds else None)
     res = collection().query(query_embeddings=[embed_query(query)], n_results=k, where=where)
     return [{"id": i, "text": d, "distance": dist, **m}
-            for i, d, dist, m in zip(res["ids"][0], res["documents"][0], res["distances"][0], res["metadatas"][0])]
+            for i, d, dist, m in zip(res["ids"][0], res["documents"][0], res["distances"][0], res["metadatas"][0], strict=True)]
 
 
 # ---------------------------------------------------------------- keyword (BM25) and hybrid search
@@ -216,7 +218,7 @@ def get_section(ref: str, lang: str = "fi", history: bool = False, as_of: str | 
     elif not history:
         conds.append({"is_current": True})
     res = collection().get(where={"$and": conds}, include=["documents", "metadatas"])
-    rows = [{"id": i, "text": d, **m} for i, d, m in zip(res["ids"], res["documents"], res["metadatas"])]
+    rows = [{"id": i, "text": d, **m} for i, d, m in zip(res["ids"], res["documents"], res["metadatas"], strict=True)]
     return sorted(rows, key=lambda r: (r["valid_from"], r["id"]))
 
 

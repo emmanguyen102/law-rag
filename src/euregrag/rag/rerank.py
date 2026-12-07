@@ -19,7 +19,7 @@ def rerank(query: str, hits: list[dict], top_n: int | None = None) -> list[dict]
     if not hits:
         return []
     if _model is None:
-        _model = TextCrossEncoder(MODEL)
+        _model = TextCrossEncoder(MODEL, cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"))
     scores = list(_model.rerank(query, [h["text"] for h in hits], batch_size=8))
-    ranked = sorted(zip(scores, hits), key=lambda p: p[0], reverse=True)
+    ranked = sorted(zip(scores, hits, strict=True), key=lambda p: p[0], reverse=True)
     return [{**h, "rerank": float(s)} for s, h in ranked][:top_n]

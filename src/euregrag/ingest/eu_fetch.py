@@ -4,6 +4,7 @@ EUR-Lex itself blocks scripted requests; publications.europa.eu serves the same
 Official Journal texts through content negotiation and is intended for programmatic use.
 """
 from pathlib import Path
+
 import httpx
 
 REGS = {"gdpr": "32016R0679", "ai_act": "32024R1689"}
