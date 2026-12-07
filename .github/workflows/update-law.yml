@@ -22,12 +22,11 @@ jobs:
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       EUREGRAG_EMBEDDER: openai
       EUREGRAG_DB_PATH: ${{ github.workspace }}/deploy/chroma
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen
@@ -38,6 +37,8 @@ jobs:
           tar xzf finlex-raw.tar.gz
 
       - name: Poll Finlex and update the index
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}  # step-level: only this step sees the key
         run: uv run python -m euregrag.update
 
       - name: Did anything change?
