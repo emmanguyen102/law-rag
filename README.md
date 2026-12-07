@@ -5,6 +5,8 @@ using only text retrieved from a vector database, cites the exact section and th
 is kept up to date by an automated update job. It also answers **"how has this changed?"** questions, because
 every amendment since 2015 is stored as a dated version.
 
+**[Try the live demo](https://law-rag-xofmrt8itu8rasxjsappwlk.streamlit.app/)** (free hosting; limited to 8 questions per visitor)
+
 ![Demo: one question, a cited answer, and the statute text behind a citation](docs/demo/demo.gif)
 
 *18 seconds: an English question about deportation grounds, a cited answer, and a click on a citation to open the
@@ -205,7 +207,7 @@ data/                  generated, git-ignored; rebuilt by the commands above
        opens the statute text in force on that date; a "what I searched" panel; data freshness in the sidebar;
        citations that match no stored section are flagged. Of 56 real answers, all 136 citations resolved to
        a stored passage (this checks the cited text exists, not that the claim is right). CI with a retrieval quality gate
-       is set up. Hosted-demo setup (OpenAI embeddings, prebuilt index, spend limits) is committed, see above; not yet deployed. Still to do: side-by-side "naive vs improved" view, short demo video.
+       is set up. Hosted-demo setup (OpenAI embeddings, prebuilt index, spend limits) is committed, see above; deployed on Streamlit Community Cloud and checked with a live question. Still to do: side-by-side "naive vs improved" view, short demo video.
 
 ## Limitations
 
