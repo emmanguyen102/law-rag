@@ -5,6 +5,11 @@ using only text retrieved from a vector database, cites the exact section and th
 is kept up to date by an automated update job. It also answers **"how has this changed?"** questions, because
 every amendment since 2015 is stored as a dated version.
 
+![Demo: one question, a cited answer, and the statute text behind a citation](docs/demo/demo.gif)
+
+*18 seconds: an English question about deportation grounds, a cited answer, and a click on a citation to open the
+statute text behind it. [MP4 version](docs/demo/demo.mp4).*
+
 > **Status:** working prototype. Ingestion, indexing, chatbot and update job are implemented; the evaluation
 > and retrieval improvements below are next. Results will be added here once measured.
 
@@ -194,7 +199,8 @@ data/                  generated, git-ignored; rebuilt by the commands above
          Single runs on a small set, so the coverage gain is within noise; the cost reduction and restored
          citations are the solid results. Finnish change questions still miss more intermediate amendments
          than English ones (0.60 to 0.86 vs 1.00 on most).
-7. [ ] **Add Sweden** (Utlänningslagen 2005:716) for Finland vs Sweden comparison questions.
+7. [ ] **Add Sweden** (Utlänningslagen 2005:716) for Finland vs Sweden comparison questions. Deferred: no
+       reliable open source found yet.
 8. [~] **Ship it.** Demo UI done (Streamlit): ask in English, Finnish or Swedish; every citation in the answer
        opens the statute text in force on that date; a "what I searched" panel; data freshness in the sidebar;
        citations that match no stored section are flagged. Of 56 real answers, all 136 citations resolved to
