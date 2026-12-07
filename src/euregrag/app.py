@@ -26,11 +26,13 @@ EXAMPLES = [
 # Spending protection for the hosted demo (the owner's key pays). Set a monthly limit in the OpenAI dashboard too.
 SESSION_LIMIT = int(os.environ.get("EUREGRAG_SESSION_LIMIT", 8))  # questions per browser session
 DAILY_LIMIT = int(os.environ.get("EUREGRAG_DAILY_LIMIT", 150))  # questions per day across all visitors
+DAILY_TOKENS = int(os.environ.get("EUREGRAG_DAILY_TOKENS", 1_500_000))  # model input+output tokens per day, all visitors
+MAX_QUESTION_CHARS = 1000
 
 
 @st.cache_resource
 def daily_counter() -> dict:
-    return {"day": date.today(), "n": 0}  # in memory: resets when the app restarts, so it is a soft cap
+    return {"day": date.today(), "n": 0, "tokens": 0}  # in memory: resets when the app restarts, so it is a soft cap
 
 
 def secret(name: str) -> str | None:
@@ -115,6 +117,9 @@ def main() -> None:
         or st.session_state.pop("pending", None)
     if not question:
         return
+    if len(question) > MAX_QUESTION_CHARS:
+        st.warning(f"Please keep questions under {MAX_QUESTION_CHARS} characters.")
+        return
     user = {"role": "user", "content": question}
     st.session_state.turns.append(user)
     show_turn(user, len(st.session_state.turns))
@@ -125,8 +130,8 @@ def main() -> None:
     if not own_key:
         used, counter = st.session_state.get("asked", 0), daily_counter()
         if counter["day"] != date.today():
-            counter.update(day=date.today(), n=0)
-        if used >= SESSION_LIMIT or counter["n"] >= DAILY_LIMIT:
+            counter.update(day=date.today(), n=0, tokens=0)
+        if used >= SESSION_LIMIT or counter["n"] >= DAILY_LIMIT or counter["tokens"] >= DAILY_TOKENS:
             st.warning("The demo's question limit is reached (it runs on the author's API budget). "
                        "Paste your own OpenAI key in the sidebar to continue, or come back tomorrow.")
             st.session_state.turns.pop()
@@ -137,7 +142,10 @@ def main() -> None:
     trace: list[dict] = []
     st.session_state.api.append({"role": "user", "content": question})
     with st.chat_message("assistant"), st.spinner("Searching the law..."):
-        answer = chat.ask(client, st.session_state.api, verbose=False, trace=trace)
+        usage: dict = {}
+        answer = chat.ask(client, st.session_state.api, verbose=False, trace=trace, usage=usage)
+    if not own_key:
+        daily_counter()["tokens"] += usage.get("in", 0) + usage.get("out", 0)
     turn = {"role": "assistant", "content": answer,
             "searches": [{"tool": t["tool"], "args": t["args"]} for t in trace]}
     st.session_state.turns.append(turn)
